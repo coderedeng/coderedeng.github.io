@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>http://coderedeng.github.io/2026/11/29/n8n%E5%BC%80%E6%BA%90Nod%EF%BC%9A%E6%8B%A5%E6%9C%89%E7%8B%AC%E7%AB%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%A7%81%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
+    
+    <lastmod>2026-11-29</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2026/11/29/Claude-Fable-5.2%E5%8F%91%E5%B8%83-Anthropic%E6%99%BA%E8%83%BD%E4%BD%93%E7%BC%96%E7%A0%81%E4%B8%8E%E9%95%BF%E5%91%A8%E6%9C%9F%E4%BB%BB%E5%8A%A1%E6%96%B0%E7%8E%8B/</loc>
     
     <lastmod>2026-11-29</lastmod>
@@ -146,15 +155,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/books/index.html</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/about/index.html</loc>
     
     <lastmod>2026-11-17</lastmod>
@@ -164,7 +164,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/06/27/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E5%BC%80%E6%BA%90UI-TARS-15%E5%A4%9A%E6%A8%A1%E6%80%81GUI%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
+    <loc>http://coderedeng.github.io/books/index.html</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -182,7 +182,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/06/%E6%99%BA%E8%B0%B1GLM-5.2%E5%8F%91%E5%B8%83%EF%BC%9A%E7%99%BE%E4%B8%87Token%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8EMIT%E5%BC%80%E6%BA%90%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%A0%B4%E5%B1%80/</loc>
+    <loc>http://coderedeng.github.io/2026/06/27/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E5%BC%80%E6%BA%90UI-TARS-15%E5%A4%9A%E6%A8%A1%E6%80%81GUI%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -200,7 +200,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/08/18/%E7%99%BE%E5%BA%A6%E5%8F%91%E5%B8%83ERNIE-Bot-4.5-Turbo%EF%BC%9A%E6%96%87%E5%BF%83%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%AE%B6%E6%97%8F%E5%86%8D%E6%B7%BB%E6%96%B0%E6%88%90%E5%91%98/</loc>
+    <loc>http://coderedeng.github.io/2026/07/06/%E6%99%BA%E8%B0%B1GLM-5.2%E5%8F%91%E5%B8%83%EF%BC%9A%E7%99%BE%E4%B8%87Token%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8EMIT%E5%BC%80%E6%BA%90%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%A0%B4%E5%B1%80/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -218,34 +218,16 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/2026/08/18/%E7%99%BE%E5%BA%A6%E5%8F%91%E5%B8%83ERNIE-Bot-4.5-Turbo%EF%BC%9A%E6%96%87%E5%BF%83%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%AE%B6%E6%97%8F%E5%86%8D%E6%B7%BB%E6%96%B0%E6%88%90%E5%91%98/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2026/08/07/firecrawl-anydoc-document-to-markdown/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/10/08/ponytail-YAGNI%E6%9E%81%E7%AE%80%E4%B8%BB%E4%B9%89AI%E7%BC%96%E7%A8%8B%E6%8A%80%E8%83%BD/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/08/12/watermarks-remover%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/06/27/skillhub-aihot-stock-selecter-reduce-ai/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -263,7 +245,25 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/09/17/%E4%B8%8A%E6%B5%B7AI%20Lab%E5%BC%80%E6%BA%90Atria-Dawn-Preview/</loc>
+    <loc>http://coderedeng.github.io/2026/10/08/ponytail-YAGNI%E6%9E%81%E7%AE%80%E4%B8%BB%E4%B9%89AI%E7%BC%96%E7%A8%8B%E6%8A%80%E8%83%BD/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/2026/06/27/skillhub-aihot-stock-selecter-reduce-ai/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/2026/08/12/watermarks-remover%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -281,7 +281,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/10/14/Ruflo-%E5%BC%80%E6%BA%90%E5%85%83%E6%A1%86%E6%9E%B6/</loc>
+    <loc>http://coderedeng.github.io/2026/09/17/%E4%B8%8A%E6%B5%B7AI%20Lab%E5%BC%80%E6%BA%90Atria-Dawn-Preview/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -290,7 +290,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/10/03/VISTA%E8%A7%86%E8%A7%89%E6%99%BA%E8%83%BD%E4%BD%93%E6%A1%86%E6%9E%B6%E5%8F%91%E5%B8%83/</loc>
+    <loc>http://coderedeng.github.io/2026/10/14/Ruflo-%E5%BC%80%E6%BA%90%E5%85%83%E6%A1%86%E6%9E%B6/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -308,7 +308,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/10/06/browser-use%E5%BC%80%E6%BA%90/</loc>
+    <loc>http://coderedeng.github.io/2026/10/03/VISTA%E8%A7%86%E8%A7%89%E6%99%BA%E8%83%BD%E4%BD%93%E6%A1%86%E6%9E%B6%E5%8F%91%E5%B8%83/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -335,34 +335,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/23/Qwen3.8-Max-%E9%98%BF%E9%87%8C2.4%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%A4%9A%E6%A8%A1%E6%80%81%E6%97%97%E8%88%B0%E9%A2%84%E8%A7%88/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/10/11/Reka-Edge-2603%E5%8F%91%E5%B8%83/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/10/15/PentAGI%E8%87%AA%E4%B8%BB%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/07/22/RuView-WiFi%E6%84%9F%E7%9F%A5%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
+    <loc>http://coderedeng.github.io/2026/10/06/browser-use%E5%BC%80%E6%BA%90/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -380,7 +353,25 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/2026/10/15/PentAGI%E8%87%AA%E4%B8%BB%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2026/10/29/Pika-H3-Flex%E5%8F%91%E5%B8%83-%E6%96%B0%E4%B8%80%E4%BB%A3AI%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/2026/07/23/Qwen3.8-Max-%E9%98%BF%E9%87%8C2.4%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%A4%9A%E6%A8%A1%E6%80%81%E6%97%97%E8%88%B0%E9%A2%84%E8%A7%88/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -398,7 +389,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/11/OpenAI%E4%B8%83%E5%B9%B4%E6%B2%89%E5%AF%82%E5%90%8E%E5%8F%91%E5%B8%83gpt-oss%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%EF%BC%9A120B%E5%8F%82%E6%95%B0%E4%B8%8EApache-2.0%E5%8D%8F%E8%AE%AE/</loc>
+    <loc>http://coderedeng.github.io/2026/10/11/Reka-Edge-2603%E5%8F%91%E5%B8%83/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -407,7 +398,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/27/OpenAI-gpt-oss%E5%8F%91%E5%B8%83%EF%BC%9A%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%96%B0%E7%BA%AA%E5%85%83/</loc>
+    <loc>http://coderedeng.github.io/2026/07/22/RuView-WiFi%E6%84%9F%E7%9F%A5%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -425,6 +416,15 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/2026/07/27/OpenAI-gpt-oss%E5%8F%91%E5%B8%83%EF%BC%9A%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%96%B0%E7%BA%AA%E5%85%83/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2026/06/28/OpenClaw-GitHub%E6%9C%80%E5%BF%AB%E5%A2%9E%E9%95%BF%E7%9A%84%E8%87%AA%E6%89%98%E7%AE%A1%E4%B8%AA%E4%BA%BAAI%E5%8A%A9%E6%89%8B/</loc>
     
     <lastmod>2026-11-17</lastmod>
@@ -434,7 +434,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/13/OpenCode%E5%BC%80%E6%BA%90AI%E7%BC%96%E7%A8%8B%E5%8A%A9%E6%89%8B%E7%99%BB%E9%A1%B6GitHub%EF%BC%9A17%E4%B8%87%E6%98%9F%E8%83%8C%E5%90%8E%E7%9A%84%E6%8A%80%E6%9C%AF%E9%9D%A9%E5%91%BD/</loc>
+    <loc>http://coderedeng.github.io/2026/07/11/OpenAI%E4%B8%83%E5%B9%B4%E6%B2%89%E5%AF%82%E5%90%8E%E5%8F%91%E5%B8%83gpt-oss%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%EF%BC%9A120B%E5%8F%82%E6%95%B0%E4%B8%8EApache-2.0%E5%8D%8F%E8%AE%AE/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -444,6 +444,15 @@
   
   <url>
     <loc>http://coderedeng.github.io/2026/07/15/OpenClaw%E7%99%BB%E9%A1%B6GitHub%EF%BC%9A25%E4%B8%87%E6%98%9F%E5%BC%80%E6%BA%90AI%E5%8A%A9%E6%89%8B%E7%9A%84%E7%A7%81%E4%BA%BA%E6%95%B0%E5%AD%97%E7%AE%A1%E5%AE%B6/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/2026/07/13/OpenCode%E5%BC%80%E6%BA%90AI%E7%BC%96%E7%A8%8B%E5%8A%A9%E6%89%8B%E7%99%BB%E9%A1%B6GitHub%EF%BC%9A17%E4%B8%87%E6%98%9F%E8%83%8C%E5%90%8E%E7%9A%84%E6%8A%80%E6%9C%AF%E9%9D%A9%E5%91%BD/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -479,6 +488,15 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/2026/10/16/NVIDIA%E5%BC%80%E6%BA%90Vera-Rubin%E6%9E%B6%E6%9E%84%E5%88%B0OCP-ai%E5%B7%A5%E5%8E%82%E6%88%98%E4%BA%89%E4%BB%8E%E7%AE%97%E5%8A%9B%E8%BD%AC%E5%90%91%E6%A0%87%E5%87%86/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2026/11/01/OCP-2026%E4%B8%89%E5%A4%A7%E5%8E%82%E5%95%86%E5%BC%80%E6%BA%90AI%E6%9C%BA%E6%9E%B6%E8%AE%BE%E8%AE%A1-%E7%AE%97%E5%8A%9B%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E6%A0%87%E5%87%86%E5%8C%96%E6%96%B0%E6%97%B6%E4%BB%A3/</loc>
     
     <lastmod>2026-11-17</lastmod>
@@ -497,7 +515,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/10/16/NVIDIA%E5%BC%80%E6%BA%90Vera-Rubin%E6%9E%B6%E6%9E%84%E5%88%B0OCP-ai%E5%B7%A5%E5%8E%82%E6%88%98%E4%BA%89%E4%BB%8E%E7%AE%97%E5%8A%9B%E8%BD%AC%E5%90%91%E6%A0%87%E5%87%86/</loc>
+    <loc>http://coderedeng.github.io/2026/10/19/NVIDIA-Blackwell-Ultra-B300%E5%8F%91%E5%B8%83-%E6%8E%A8%E7%90%86%E6%80%A7%E8%83%BD%E8%B7%83%E5%8D%871.5%E5%80%8D/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -506,7 +524,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/10/19/NVIDIA-Blackwell-Ultra-B300%E5%8F%91%E5%B8%83-%E6%8E%A8%E7%90%86%E6%80%A7%E8%83%BD%E8%B7%83%E5%8D%871.5%E5%80%8D/</loc>
+    <loc>http://coderedeng.github.io/2026/09/27/NVIDIA-Feynman%E6%9E%B6%E6%9E%84%E5%8F%91%E5%B8%83/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -533,7 +551,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/09/27/NVIDIA-Feynman%E6%9E%B6%E6%9E%84%E5%8F%91%E5%B8%83/</loc>
+    <loc>http://coderedeng.github.io/2026/09/13/NVIDIA-Vera-Rubin-NVL72%E5%8F%91%E5%B8%83%EF%BC%9A60Exaflops%E4%B8%8EAI%E5%B7%A5%E5%8E%82%E6%97%B6%E4%BB%A3%E6%9D%A5%E4%B8%B4/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -542,7 +560,16 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/09/13/NVIDIA-Vera-Rubin-NVL72%E5%8F%91%E5%B8%83%EF%BC%9A60Exaflops%E4%B8%8EAI%E5%B7%A5%E5%8E%82%E6%97%B6%E4%BB%A3%E6%9D%A5%E4%B8%B4/</loc>
+    <loc>http://coderedeng.github.io/2026/11/07/Meta%E5%8F%91%E5%B8%83Llama-5-600B%E5%BC%80%E6%BA%90%E5%A4%9A%E6%A8%A1%E6%80%81%E6%97%97%E8%88%B0/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/2026/08/26/Meta%E5%8F%91%E5%B8%83Muse-Code%E4%B8%8EMuse-Spark-1.2%EF%BC%9A%E7%BB%88%E7%AB%AF%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E7%9A%84Plan-Grill-Goal%E5%B7%A5%E4%BD%9C%E6%B5%81/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -561,24 +588,6 @@
   
   <url>
     <loc>http://coderedeng.github.io/2026/09/25/MiniMax-H3%E5%8F%91%E5%B8%83%EF%BC%9A%E5%BC%80%E6%BA%90%E5%A4%9A%E6%A8%A1%E6%80%81%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B%E5%A6%82%E4%BD%95%E9%80%BC%E8%BF%91%E9%97%AD%E6%BA%90%E5%A4%A9%E8%8A%B1%E6%9D%BF/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/08/26/Meta%E5%8F%91%E5%B8%83Muse-Code%E4%B8%8EMuse-Spark-1.2%EF%BC%9A%E7%BB%88%E7%AB%AF%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E7%9A%84Plan-Grill-Goal%E5%B7%A5%E4%BD%9C%E6%B5%81/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/11/07/Meta%E5%8F%91%E5%B8%83Llama-5-600B%E5%BC%80%E6%BA%90%E5%A4%9A%E6%A8%A1%E6%80%81%E6%97%97%E8%88%B0/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -614,16 +623,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/06/16/Kimi-K2-7-Code%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90-Moonshot-AI%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0MoE%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2026/10/04/Liquid-AI-LFM2.5%E7%AB%AF%E4%BE%A7%E6%99%BA%E8%83%BD%E4%BD%93%E6%A8%A1%E5%9E%8B/</loc>
+    <loc>http://coderedeng.github.io/2026/07/19/Kimi-K3-%E6%9C%88%E4%B9%8B%E6%9A%97%E9%9D%A2%E5%8F%91%E5%B8%832.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -641,7 +641,16 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/19/Kimi-K3-%E6%9C%88%E4%B9%8B%E6%9A%97%E9%9D%A2%E5%8F%91%E5%B8%832.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/</loc>
+    <loc>http://coderedeng.github.io/2026/06/16/Kimi-K2-7-Code%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90-Moonshot-AI%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0MoE%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/2026/10/04/Liquid-AI-LFM2.5%E7%AB%AF%E4%BE%A7%E6%99%BA%E8%83%BD%E4%BD%93%E6%A8%A1%E5%9E%8B/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -704,6 +713,15 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/2021/01/20/Go%E8%BF%9B%E9%98%B6%20-%20%E5%AD%97%E7%AC%A6%E4%B8%B2/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2021/02/11/Go%E8%BF%9B%E9%98%B6%20-%20%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6/</loc>
     
     <lastmod>2026-11-17</lastmod>
@@ -722,7 +740,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2021/01/20/Go%E8%BF%9B%E9%98%B6%20-%20%E5%AD%97%E7%AC%A6%E4%B8%B2/</loc>
+    <loc>http://coderedeng.github.io/2021/01/25/Go%E8%BF%9B%E9%98%B6%20-%20%E6%95%B0%E7%BB%84%E4%B8%8E%E5%88%87%E7%89%87/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -740,7 +758,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2021/01/25/Go%E8%BF%9B%E9%98%B6%20-%20%E6%95%B0%E7%BB%84%E4%B8%8E%E5%88%87%E7%89%87/</loc>
+    <loc>http://coderedeng.github.io/2021/02/22/Go%E8%BF%9B%E9%98%B6%20-%20sync_map/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -750,15 +768,6 @@
   
   <url>
     <loc>http://coderedeng.github.io/2021/02/10/Go%E8%BF%9B%E9%98%B6%20-%20%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/2021/02/22/Go%E8%BF%9B%E9%98%B6%20-%20sync_map/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -803,7 +812,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2021/02/21/Go%E8%BF%9B%E9%98%B6%20-%20sync_Pool%20/</loc>
+    <loc>http://coderedeng.github.io/2021/02/23/Go%E8%BF%9B%E9%98%B6%20-%20mutex%E9%94%81%E5%8E%9F%E7%90%86/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -821,7 +830,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2021/02/23/Go%E8%BF%9B%E9%98%B6%20-%20mutex%E9%94%81%E5%8E%9F%E7%90%86/</loc>
+    <loc>http://coderedeng.github.io/2021/02/21/Go%E8%BF%9B%E9%98%B6%20-%20sync_Pool%20/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -866,7 +875,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/09/12/Go%E8%AF%AD%E8%A8%80%E5%8D%81%E5%B9%B4%E6%BC%94%E8%BF%9B%E5%8F%B2%EF%BC%9A%E4%BB%8E%E8%AF%9E%E7%94%9F%E5%88%B0Go%201.26%E7%9A%84%E8%9C%95%E5%8F%98%E4%B9%8B%E8%B7%AF/</loc>
+    <loc>http://coderedeng.github.io/2022/05/03/Go%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%20-%20%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -875,7 +884,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/05/03/Go%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%20-%20%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99/</loc>
+    <loc>http://coderedeng.github.io/2026/09/12/Go%E8%AF%AD%E8%A8%80%E5%8D%81%E5%B9%B4%E6%BC%94%E8%BF%9B%E5%8F%B2%EF%BC%9A%E4%BB%8E%E8%AF%9E%E7%94%9F%E5%88%B0Go%201.26%E7%9A%84%E8%9C%95%E5%8F%98%E4%B9%8B%E8%B7%AF/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -929,7 +938,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/06/09/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20viper/</loc>
+    <loc>http://coderedeng.github.io/2022/06/07/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20zap/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -938,7 +947,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/06/07/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20zap/</loc>
+    <loc>http://coderedeng.github.io/2022/06/09/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20viper/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -983,6 +992,15 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/2022/06/22/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20machinery/</loc>
+    
+    <lastmod>2026-11-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/2022/06/05/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20reflect/</loc>
     
     <lastmod>2026-11-17</lastmod>
@@ -1001,15 +1019,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/06/22/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20machinery/</loc>
-    
-    <lastmod>2026-11-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/2022/05/20/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20fmt/</loc>
     
     <lastmod>2026-11-17</lastmod>
@@ -1019,7 +1028,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/06/11/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20gRPC/</loc>
+    <loc>http://coderedeng.github.io/2022/05/24/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20encodingjson/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1028,7 +1037,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/05/24/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20encodingjson/</loc>
+    <loc>http://coderedeng.github.io/2022/06/11/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20gRPC/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1109,7 +1118,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/08/15/Google%E5%90%8C%E6%80%81%E5%8A%A0%E5%AF%86%E8%AE%A9%E7%A7%81%E6%9C%89AI%E8%B5%B0%E5%90%91%E5%AE%9E%E7%94%A8/</loc>
+    <loc>http://coderedeng.github.io/2022/06/03/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20Context/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1127,7 +1136,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2022/06/03/Go%E5%B8%B8%E7%94%A8%E5%BA%93%E4%BB%8B%E7%BB%8D%20-%20Context/</loc>
+    <loc>http://coderedeng.github.io/2026/08/15/Google%E5%90%8C%E6%80%81%E5%8A%A0%E5%AF%86%E8%AE%A9%E7%A7%81%E6%9C%89AI%E8%B5%B0%E5%90%91%E5%AE%9E%E7%94%A8/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1235,7 +1244,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/07/08/Gemini-3.5-Pro%E5%85%A8%E9%9D%A2%E9%87%8D%E6%9E%84%E5%8F%91%E5%B8%83%E5%BB%B6%E6%9C%9F%EF%BC%9AGoogle%E7%9A%84%E8%B1%AA%E8%B5%8C%E4%B8%8EAI%E6%A8%A1%E5%9E%8B%E5%86%9B%E5%A4%87%E7%AB%9E%E8%B5%9B/</loc>
+    <loc>http://coderedeng.github.io/2026/09/19/GPT-6-Astra%E5%8F%91%E5%B8%83%EF%BC%9A%E4%BB%8E%EF%80%A2%E5%BB%BA%E8%AE%AE%EF%80%A2%E5%88%B0%EF%80%A2%E6%93%8D%E4%BD%9C%EF%80%A2%E7%9A%84%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%94%A8%E6%A8%A1%E6%80%81%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1244,7 +1253,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/09/19/GPT-6-Astra%E5%8F%91%E5%B8%83%EF%BC%9A%E4%BB%8E%EF%80%A2%E5%BB%BA%E8%AE%AE%EF%80%A2%E5%88%B0%EF%80%A2%E6%93%8D%E4%BD%9C%EF%80%A2%E7%9A%84%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%94%A8%E6%A8%A1%E6%80%81%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
+    <loc>http://coderedeng.github.io/2026/07/08/Gemini-3.5-Pro%E5%85%A8%E9%9D%A2%E9%87%8D%E6%9E%84%E5%8F%91%E5%B8%83%E5%BB%B6%E6%9C%9F%EF%BC%9AGoogle%E7%9A%84%E8%B1%AA%E8%B5%8C%E4%B8%8EAI%E6%A8%A1%E5%9E%8B%E5%86%9B%E5%A4%87%E7%AB%9E%E8%B5%9B/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1298,7 +1307,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/06/12/GPT-5.5%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90-OpenAI%E5%85%A8%E8%AE%AD%E7%BB%83Agentic%E6%A8%A1%E5%9E%8B/</loc>
+    <loc>http://coderedeng.github.io/2026/08/14/GLM-5.3%E5%8F%91%E5%B8%83%EF%BC%9A%E6%99%BA%E8%B0%B1%E6%8E%A8%E5%87%BA%E9%A6%96%E4%B8%AA%E5%85%B7%E5%A4%87%E6%B6%8C%E7%8E%B0%E5%BC%8F%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E8%83%BD%E5%8A%9B%E7%9A%84%E5%BC%80%E6%BA%90%E6%97%97%E8%88%B0%E5%A4%A7%E6%A8%A1%E5%9E%8B/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1307,7 +1316,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2026/08/14/GLM-5.3%E5%8F%91%E5%B8%83%EF%BC%9A%E6%99%BA%E8%B0%B1%E6%8E%A8%E5%87%BA%E9%A6%96%E4%B8%AA%E5%85%B7%E5%A4%87%E6%B6%8C%E7%8E%B0%E5%BC%8F%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E8%83%BD%E5%8A%9B%E7%9A%84%E5%BC%80%E6%BA%90%E6%97%97%E8%88%B0%E5%A4%A7%E6%A8%A1%E5%9E%8B/</loc>
+    <loc>http://coderedeng.github.io/2026/06/12/GPT-5.5%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90-OpenAI%E5%85%A8%E8%AE%AD%E7%BB%83Agentic%E6%A8%A1%E5%9E%8B/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1658,7 +1667,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2021/01/08/4.Map/</loc>
+    <loc>http://coderedeng.github.io/2021/01/09/5.%E6%8C%87%E9%92%88/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1667,7 +1676,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/2021/01/09/5.%E6%8C%87%E9%92%88/</loc>
+    <loc>http://coderedeng.github.io/2021/01/08/4.Map/</loc>
     
     <lastmod>2026-11-17</lastmod>
     
@@ -1772,6 +1781,34 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/AI%E7%BC%96%E7%A8%8B%E5%B7%A5%E5%85%B7/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/OpenCode/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Claude-Code/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/MCP%E5%8D%8F%E8%AE%AE/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/AI%E8%8A%AF%E7%89%87/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1828,48 +1865,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Anthropic/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Claude-Haiku/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/AI%E7%BC%96%E7%A8%8B%E5%B7%A5%E5%85%B7/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/OpenCode/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Claude-Code/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/MCP%E5%8D%8F%E8%AE%AE/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/World-Labs/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1891,6 +1886,20 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/Anthropic/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Claude-Haiku/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/MCP/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1905,6 +1914,20 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/IPO/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%95%86%E4%B8%9A%E5%8C%96/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/Claude-Sonnet-5/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1913,6 +1936,20 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Claude/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/AI%E4%BD%BF%E7%94%A8%E5%88%86%E6%9E%90/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1947,28 +1984,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/IPO/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%95%86%E4%B8%9A%E5%8C%96/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Claude/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/AI%E4%BD%BF%E7%94%A8%E5%88%86%E6%9E%90/</loc>
+    <loc>http://coderedeng.github.io/tags/Apple-M5-Ultra/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2003,13 +2019,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/%E7%BA%A2%E9%98%9F%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/Claude-Fable/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2031,6 +2040,13 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/%E7%BA%A2%E9%98%9F%E5%AE%89%E5%85%A8/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/Interleaved-Thinking/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2039,20 +2055,6 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/AI%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/DeepSeek/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E6%A1%86%E6%9E%B6/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2080,6 +2082,20 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/DeepSeek/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E6%A1%86%E6%9E%B6/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/MoE/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2094,7 +2110,21 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Apple-M5-Ultra/</loc>
+    <loc>http://coderedeng.github.io/tags/AI%E6%95%99%E8%82%B2/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/GitHub-trending/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2129,55 +2159,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/AI%E6%95%99%E8%82%B2/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/GitHub-trending/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/GPT-5-6/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/OpenAI/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/AI%E5%AE%9A%E4%BB%B7/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/GPT-5-5/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/GLM-5-3/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2199,6 +2180,34 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/GPT-5-5/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/OpenAI/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/GPT-5-6/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/AI%E5%AE%9A%E4%BB%B7/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/Claude-Opus-5/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2213,7 +2222,21 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/GPT-6/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/GPT/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/GPT-6-Astra/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2241,13 +2264,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/GPT-6/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/Google/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2255,14 +2271,14 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Agent-Skills/</loc>
+    <loc>http://coderedeng.github.io/tags/Google-Gemini/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/GPT-6-Astra/</loc>
+    <loc>http://coderedeng.github.io/tags/Agent-Skills/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2277,13 +2293,6 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/Google-I-O-2026/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Google-Gemini/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2325,6 +2334,13 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/Go%E5%B8%B8%E7%94%A8%E5%BA%93/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/Google-TPU/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2360,13 +2376,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Go%E5%B8%B8%E7%94%A8%E5%BA%93/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/Go%E7%88%AC%E8%99%AB/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2375,13 +2384,6 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/Go%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Go%E8%BF%9B%E9%98%B6/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2402,7 +2404,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Agent-Memory/</loc>
+    <loc>http://coderedeng.github.io/tags/Go%E8%BF%9B%E9%98%B6/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2410,6 +2412,13 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/AIGC%E8%A7%86%E9%A2%91/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Agent-Memory/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2437,6 +2446,27 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/Intel-Crescent-Island/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/AI%E5%8A%A0%E9%80%9F/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/OCP-2026/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/Intel-Gaudi/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2445,6 +2475,27 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/Habana-Labs/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Kimi-K3/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Moonshot/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Gaudi/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2479,34 +2530,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Intel-Crescent-Island/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Gaudi/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Kimi-K3/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Moonshot/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/Meta/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2522,6 +2545,20 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/MoE%E6%9E%B6%E6%9E%84/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Muse-Code/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2563,14 +2600,21 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Muse-Code/</loc>
+    <loc>http://coderedeng.github.io/tags/LLM%E8%AE%AD%E7%BB%83/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/LLM%E8%AE%AD%E7%BB%83/</loc>
+    <loc>http://coderedeng.github.io/tags/Mistral/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Mojo/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2605,35 +2649,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Mistral/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/AI%E5%8A%A0%E9%80%9F/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/OCP-2026/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Mojo/</loc>
+    <loc>http://coderedeng.github.io/tags/NVIDIA-Feynman/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2662,13 +2678,6 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/ARM-PC/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/NVIDIA-Feynman/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2738,13 +2747,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/gpt-oss/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/Astra/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2766,14 +2768,14 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/AI%E5%8A%A9%E6%89%8B/</loc>
+    <loc>http://coderedeng.github.io/tags/gpt-oss/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/GitHub%E7%83%AD%E9%97%A8/</loc>
+    <loc>http://coderedeng.github.io/tags/AI%E5%8A%A9%E6%89%8B/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2787,28 +2789,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/%E9%98%BF%E9%87%8C/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Reka-Edge-2603/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E5%A4%9A%E6%A8%A1%E6%80%81%E6%A8%A1%E5%9E%8B/</loc>
+    <loc>http://coderedeng.github.io/tags/GitHub%E7%83%AD%E9%97%A8/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2843,14 +2824,49 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/WiFi%E6%84%9F%E7%9F%A5/</loc>
+    <loc>http://coderedeng.github.io/tags/Pika/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/ESP32/</loc>
+    <loc>http://coderedeng.github.io/tags/AI%E6%A8%A1%E5%9E%8B/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E9%98%BF%E9%87%8C/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Reka-Edge-2603/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E5%A4%9A%E6%A8%A1%E6%80%81%E6%A8%A1%E5%9E%8B/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2885,14 +2901,21 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Pika/</loc>
+    <loc>http://coderedeng.github.io/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/AI%E6%A8%A1%E5%9E%8B/</loc>
+    <loc>http://coderedeng.github.io/tags/WiFi%E6%84%9F%E7%9F%A5/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/ESP32/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2913,35 +2936,7 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/AI%E6%B0%B4%E5%8D%B0/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/SynthID/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/C2PA/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E9%9A%90%E7%A7%81%E4%BF%9D%E6%8A%A4/</loc>
+    <loc>http://coderedeng.github.io/tags/Claude-Opus-5-5/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2976,35 +2971,28 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B/</loc>
+    <loc>http://coderedeng.github.io/tags/AI%E6%B0%B4%E5%8D%B0/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/Claude-Opus-5-5/</loc>
+    <loc>http://coderedeng.github.io/tags/SynthID/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/%E4%B8%8A%E6%B5%B7AI-Lab/</loc>
+    <loc>http://coderedeng.github.io/tags/C2PA/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/GUI%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/UI-TARS/</loc>
+    <loc>http://coderedeng.github.io/tags/%E9%9A%90%E7%A7%81%E4%BF%9D%E6%8A%A4/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3032,6 +3020,13 @@
   </url>
   
   <url>
+    <loc>http://coderedeng.github.io/tags/%E4%B8%8A%E6%B5%B7AI-Lab/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>http://coderedeng.github.io/tags/OpenWorker/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -3040,6 +3035,20 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/%E5%90%B4%E6%81%A9%E8%BE%BE/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/GUI%E6%99%BA%E8%83%BD%E4%BD%93/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/UI-TARS/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3074,27 +3083,6 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/tags/ERNIE-Bot/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/%E7%99%BE%E5%BA%A6/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://coderedeng.github.io/tags/Sakana-Fugu/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>http://coderedeng.github.io/tags/Loop-Transformer/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -3110,6 +3098,27 @@
   
   <url>
     <loc>http://coderedeng.github.io/tags/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/Sakana-Fugu/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/ERNIE-Bot/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>http://coderedeng.github.io/tags/%E7%99%BE%E5%BA%A6/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3160,14 +3169,14 @@
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/categories/AI%E8%8A%AF%E7%89%87/</loc>
+    <loc>http://coderedeng.github.io/categories/AI%E5%89%8D%E6%B2%BF/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://coderedeng.github.io/categories/AI%E5%89%8D%E6%B2%BF/</loc>
+    <loc>http://coderedeng.github.io/categories/AI%E8%8A%AF%E7%89%87/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
