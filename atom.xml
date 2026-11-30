@@ -6,7 +6,7 @@
   <link href="http://coderedeng.github.io/atom.xml" rel="self"/>
   
   <link href="http://coderedeng.github.io/"/>
-  <updated>2026-11-29T14:35:04.589Z</updated>
+  <updated>2026-11-30T14:18:14.962Z</updated>
   <id>http://coderedeng.github.io/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>中国电信开源 Xing4.1-Preview：8192 张昇腾卡训出 285B 大模型，32 页训练手册全公开</title>
+    <link href="http://coderedeng.github.io/2026/11/30/%E4%B8%AD%E5%9B%BD%E7%94%B5%E4%BF%A1%E5%BC%80%E6%BA%90Xing4.1-Preview-8192%E5%BC%A0%E6%98%87%E8%85%BE%E5%8D%A1%E8%AE%AD%E5%87%BA285B%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
+    <id>http://coderedeng.github.io/2026/11/30/%E4%B8%AD%E5%9B%BD%E7%94%B5%E4%BF%A1%E5%BC%80%E6%BA%90Xing4.1-Preview-8192%E5%BC%A0%E6%98%87%E8%85%BE%E5%8D%A1%E8%AE%AD%E5%87%BA285B%E5%A4%A7%E6%A8%A1%E5%9E%8B/</id>
+    <published>2026-11-30T14:05:00.000Z</published>
+    <updated>2026-11-30T14:18:14.962Z</updated>
+    
+    <content type="html"><![CDATA[<p>继今年 9 月开源端侧模型 Xing4.0-29B-A4B 之后，中国电信把星辰大模型的下一张牌也摊开了：千亿级主力开源模型 <strong>Xing4.1-Preview</strong>。权重早在 11 月 23 日就上架了 Hugging Face，而 11 月 28 日的集中披露才是真正的大招——一份 32 页的技术报告，把架构选型、八千卡集群训练方案到 Agent 后训练的完整方法一次性公开。</p><h2 id="背景：一次”国芯训国模”的规模跃迁"><a href="#背景：一次”国芯训国模”的规模跃迁" class="headerlink" title="背景：一次”国芯训国模”的规模跃迁"></a>背景：一次”国芯训国模”的规模跃迁</h2><p>Xing4.1-Preview 的定位很明确：代码编程与长程复杂 Agent 任务。核心规格如下：</p><ul><li><strong>MoE 架构</strong>：总参数 2850 亿，单 token 激活 170 亿</li><li><strong>原生 1M token 上下文</strong></li><li><strong>训练硬件：8192 张昇腾 910C + MindSpore 框架 + 自研 HyperParallel 训练系统</strong></li></ul><p>最后一行是这份发布里最硬的数字。在公开的 285B 级 MoE 训练案例中，绝大多数技术报告默认写在英伟达硬件与 CUDA 生态上，而 Xing4.1-Preview 的报告里这两样都不存在——从芯片到框架到训练系统，全程无英伟达、无 CUDA。团队在直播中披露：910C 开箱效率约为英伟达同等算力的 60%，经过全栈调优后训练效率拉升至 93%；集群整体可用率做到 96% 以上，故障恢复从小时级压缩到分钟级（均为团队口径，尚无第三方独立验证）。</p><h2 id="核心特性：为-Agent-而生的参数预算"><a href="#核心特性：为-Agent-而生的参数预算" class="headerlink" title="核心特性：为 Agent 而生的参数预算"></a>核心特性：为 Agent 而生的参数预算</h2><p>团队给模型规模划了两条硬约束：<strong>总参数低于 3000 亿、单 token 激活低于 200 亿</strong>。背后的逻辑是 Agent 场景的两难——任务链越长越需要大参数支撑规划与纠错，但 Agent 会连续多次调用模型，每一步的生成延迟都会在串行执行中累积。</p><p>架构上采用了 MLA（多头潜在注意力）+ DSA（DeepSeek 稀疏注意力）组合：45 层网络（3 层稠密 FFN + 42 层 MoE FFN）、隐藏层 4096、256 个路由专家每 token 激活 8 个外加 1 个共享专家。词表也做了定制：在 Agent 轨迹、工具调用与代码仓库语料上重新统计子词频率，同等词表规模下 Agent 场景 token 数减少 16%、代码场景减少 23%——直接省掉了相当一部分无效计算。</p><h2 id="技术分析：软硬协同设计的完整链路"><a href="#技术分析：软硬协同设计的完整链路" class="headerlink" title="技术分析：软硬协同设计的完整链路"></a>技术分析：软硬协同设计的完整链路</h2><p>这份报告最有价值的部分是”围绕芯片特性反向设计模型”的工程细节，值得逐条拆解。</p><p><strong>宽而浅的架构</strong>。910C 矩阵（Cube）算力强、向量计算与显存带宽相对受限。团队在相同参数预算下比过两套方案：60 层窄专家 vs 45 层宽专家。加宽后矩阵乘法块更大，正好喂饱 Cube 算力；砍掉的 15 层则显著降低了归一化、路由调度等向量串行开销——仅此一项，大规模训练吞吐就提高了约 10%。</p><p><strong>长上下文流水线</strong>。MoE 按需激活控计算量 → MLA 压缩历史 KV 显存 → DSA 稀疏筛出真正需要关注的位置 → IndexShare 每 4 层刷新一次索引、中间 3 层直接复用。256K 上下文仿真下，这套组合比纯 MLA 基线的预填充吞吐最高提升 <strong>4.68 倍</strong>。推理侧再配上 DSpark 块级投机解码，把串行生成转成矩阵计算，解码吞吐实测提升 2.67–3.77 倍。</p><p><strong>HSDP 混合分片替代流水线并行</strong>。单卡显存装不下千亿参数，传统做法是按层切分接力算，但前一组没算完后面的卡只能干等。HyperParallel 的方案顺着集群网速差异切成两层：超节点内部互联快，参数拆散到各卡、算到哪层就近凑齐；超节点之间网速慢，各自留完整副本、算完后统一同步一次更新。配合”算当前层、传下一层”的重叠调度，去掉流水线并行后训练吞吐提升 **16.1%**。</p><p><strong>系统层的三个细节</strong>。Muon 优化器改为 Owner-based：每张 2D 矩阵由分片组内指定一张卡集中做 Newton-Schulz 正交化再广播，省掉多卡重复计算；256K 长序列用细粒度选择性重计算压显存，稀疏索引逐层提前回传；8192 卡规模下做 CPU 绑核与核隔离，额外带来 5%–10% 吞吐。整套训练系统改造累计带来约 <strong>15%–30%</strong> 的端到端吞吐提升。</p><p><strong>TeleGym 后训练底座</strong>。把沙盒环境、工作区、结果验收统一到同一套接口，自研 TeleAgent 与 Claude Code、OpenCode 等外部框架都接进来，模型在真实环境里”动手干活”，完整轨迹直接送进策略优化。针对长程任务长短不一、设备空转的问题，TeleGym 把任务采样和参数更新拆到不同设备池异步推进，并引入 <strong>Partial Rollout</strong>：策略权重更新时，未跑完的长任务不推倒重来，而是暂停生成、保留工作区与会话进度，换上新权重继续执行，同时记录每段轨迹对应的策略版本。这是目前公开资料里少见的、把”部分轨迹续跑”做成系统机制的方案。</p><p>部署侧对社区相当友好：原生 MindSpore 格式之外，官方提供了转换好的 PyTorch（HF Transformers）safetensors 权重，可直接用 SGLang &#x2F; vLLM 拉起：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># vLLM 部署 Xing4.1-Preview（BF16，约需 8×80GB 显存）</span></span><br><span class="line"><span class="keyword">from</span> vllm <span class="keyword">import</span> LLM, SamplingParams</span><br><span class="line"></span><br><span class="line">llm = LLM(</span><br><span class="line">    model=<span class="string">&quot;XingChen-AGI/Xing4.1-Preview&quot;</span>,</span><br><span class="line">    tensor_parallel_size=<span class="number">8</span>,</span><br><span class="line">    max_model_len=<span class="number">32768</span>,      <span class="comment"># 按显存调整，原生支持最长 1M</span></span><br><span class="line">    trust_remote_code=<span class="literal">True</span>,</span><br><span class="line">)</span><br><span class="line">out = llm.generate(</span><br><span class="line">    <span class="string">&quot;用 Python 写一个带重试机制的 HTTP 客户端&quot;</span>,</span><br><span class="line">    SamplingParams(temperature=<span class="number">0.3</span>),</span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(out[<span class="number">0</span>].text)</span><br></pre></td></tr></table></figure><h2 id="影响与展望"><a href="#影响与展望" class="headerlink" title="影响与展望"></a>影响与展望</h2><p>第三方 SuperCLUE 11 月榜单中，Xing4.1-Preview 智能体场景得分 96.2、代码场景 73.3，均列第三（厂商自测口径）。但这次发布真正的意义不在跑分：多数开源模型给的是权重和一张 benchmark 表，而星辰团队把”如何在非英伟达硬件上把千亿 MoE 训出来”的施工图纸完整摊开——宽浅架构、HSDP 分片、Owner-based Muon、Partial Rollout，每一个都是可以直接复用的工程范式。</p><p>当然也要看到边界：训练成本与时长未公布，基准均为自测对照，模型仍是 Preview 版本。但方向已经清晰——国产算力生态的瓶颈正在从”能不能训”转向”怎么训得快、稳、省”。当 8192 张昇腾卡的效率账本被逐页公开，”国芯训国模”就从口号变成了可以被同行审查的工程事实。对国内 AI 基础设施团队来说，这份 32 页报告可能比模型本身更有长期价值。</p><p><strong>参考来源</strong>：<a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4">Hugging Face 模型卡</a>、技术报告 arXiv:2611.22115、量子位、中国电信 TeleAI 官网。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;继今年 9 月开源端侧模型 Xing4.0-29B-A4B 之后，中国电信把星辰大模型的下一张牌也摊开了：千亿级主力开源模型 &lt;strong&gt;Xing4.1-Preview&lt;/strong&gt;。权重早在 11 月 23 日就上架了 Hugging Face，而 11 月 28</summary>
+      
+    
+    
+    
+    <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
+    
+    
+    <category term="AI前沿" scheme="http://coderedeng.github.io/tags/AI%E5%89%8D%E6%B2%BF/"/>
+    
+    <category term="开源模型" scheme="http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/"/>
+    
+    <category term="昇腾" scheme="http://coderedeng.github.io/tags/%E6%98%87%E8%85%BE/"/>
+    
+  </entry>
   
   <entry>
     <title>n8n开源Nod：拥有独立电脑的私人智能体，替你追发票、退订阅</title>
@@ -92,11 +120,11 @@
     <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
     
     
-    <category term="AI芯片" scheme="http://coderedeng.github.io/tags/AI%E8%8A%AF%E7%89%87/"/>
-    
     <category term="AMD" scheme="http://coderedeng.github.io/tags/AMD/"/>
     
     <category term="MI400" scheme="http://coderedeng.github.io/tags/MI400/"/>
+    
+    <category term="AI芯片" scheme="http://coderedeng.github.io/tags/AI%E8%8A%AF%E7%89%87/"/>
     
   </entry>
   
@@ -551,36 +579,6 @@
     <category term="Groq" scheme="http://coderedeng.github.io/tags/Groq/"/>
     
     <category term="AI算力" scheme="http://coderedeng.github.io/tags/AI%E7%AE%97%E5%8A%9B/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Apple Intelligence登陆中国：Qwen赋能Siri与写作工具，苹果AI本土化关键一步</title>
-    <link href="http://coderedeng.github.io/2026/11/02/Apple-Intelligence%E7%99%BB%E9%99%86%E4%B8%AD%E5%9B%BD-Qwen%E8%B5%8B%E8%83%BD%20Siri%E4%B8%8E%E5%86%99%E4%BD%9C%E5%B7%A5%E5%85%B7/"/>
-    <id>http://coderedeng.github.io/2026/11/02/Apple-Intelligence%E7%99%BB%E9%99%86%E4%B8%AD%E5%9B%BD-Qwen%E8%B5%8B%E8%83%BD%20Siri%E4%B8%8E%E5%86%99%E4%BD%9C%E5%B7%A5%E5%85%B7/</id>
-    <published>2026-11-02T02:30:00.000Z</published>
-    <updated>2026-11-17T00:46:42.704Z</updated>
-    
-    <content type="html"><![CDATA[<h2 id="引言：苹果AI终于”说中文”了"><a href="#引言：苹果AI终于”说中文”了" class="headerlink" title="引言：苹果AI终于”说中文”了"></a>引言：苹果AI终于”说中文”了</h2><p>2026年11月1日，阿里巴巴集团与苹果公司正式宣布了一项具有里程碑意义的合作——<strong>将Qwen（通义千问）人工智能模型集成到Apple Intelligence中</strong>，为中国大陆的iPhone用户带来AI驱动的智能服务。这一消息标志着苹果在经历了长达两年的本土化探索后，终于找到了适合中国市场的AI解决方案。</p><p>根据官方披露的信息，基于Qwen的Apple Intelligence功能将从<strong>2026年11月4日</strong>开始在最新的iOS开发者测试版中开放体验，而面向大众的正式 rollout 则计划随<strong>iOS 27.3</strong>版本在<strong>12月</strong>推出。</p><h2 id="一、合作细节：Qwen如何赋能Apple-Intelligence"><a href="#一、合作细节：Qwen如何赋能Apple-Intelligence" class="headerlink" title="一、合作细节：Qwen如何赋能Apple Intelligence"></a>一、合作细节：Qwen如何赋能Apple Intelligence</h2><h3 id="1-功能范围：Siri、写作工具与视觉智能"><a href="#1-功能范围：Siri、写作工具与视觉智能" class="headerlink" title="1. 功能范围：Siri、写作工具与视觉智能"></a>1. 功能范围：Siri、写作工具与视觉智能</h3><p>阿里巴巴与苹果的合作并非”全量接入”，而是采取了<strong>选择性集成</strong>的策略。根据TechWire Asia和Lapaas Voice的报道，Qwen模型将首先应用于以下三个核心场景：</p><ul><li><strong>Siri智能助手</strong>：Qwen将为Siri提供中文语境下的理解与生成能力，包括自然语言对话、信息查询、任务规划等。值得注意的是，初期版本中Siri的AI功能可能有所限制，部分报道指出”Siri AI”本身可能不会完全开放，而是以受限模式运行。</li><li><strong>写作工具（Writing Tools）</strong>：这是Apple Intelligence最早推出的功能之一，包括文本总结、语法修正、语气调整等。Qwen的加入将显著提升中文写作的质量与流畅度。</li><li><strong>视觉智能（Visual Intelligence）</strong>：结合图像理解能力，Qwen将支持对屏幕内容、照片等的分析与描述，帮助用户完成更复杂的多模态任务。</li></ul><h3 id="2-技术架构：本地-云端混合部署"><a href="#2-技术架构：本地-云端混合部署" class="headerlink" title="2. 技术架构：本地+云端混合部署"></a>2. 技术架构：本地+云端混合部署</h3><p>虽然苹果尚未公开详细的技术实现方案，但业界普遍认为，Apple Intelligence在中国市场的落地将采用**”本地模型+云端API”**的混合架构。Qwen作为阿里巴巴开源生态中的旗舰模型，其轻量化版本可能部署在设备端以保证响应速度，而复杂任务则通过云端API调用更强力的模型版本。</p><p>这种策略与苹果在全球其他市场的使用方式一致——既保证了隐私合规要求（数据不离开设备），又兼顾了模型能力的上限。</p><h2 id="二、为什么是Qwen？苹果的本土化考量"><a href="#二、为什么是Qwen？苹果的本土化考量" class="headerlink" title="二、为什么是Qwen？苹果的本土化考量"></a>二、为什么是Qwen？苹果的本土化考量</h2><h3 id="1-政策合规：数据主权与监管要求"><a href="#1-政策合规：数据主权与监管要求" class="headerlink" title="1. 政策合规：数据主权与监管要求"></a>1. 政策合规：数据主权与监管要求</h3><p>中国市场对人工智能服务有着严格的监管框架。根据《生成式人工智能服务管理暂行办法》，所有在中国提供 generative AI 服务的厂商必须完成<strong>备案登记</strong>，并确保训练数据的合法来源。苹果作为美国公司，直接部署其全球统一的AI模型面临巨大的合规挑战。</p><p>阿里巴巴的Qwen模型作为国内自主研发的大模型，已经完成了相关监管备案，且数据存储在境内，能够满足中国对”数据主权”的要求。选择Qwen而非其他海外模型，是苹果在中国市场推进AI战略的<strong>必然选择</strong>。</p><h3 id="2-语言文化：中文语境的深度理解"><a href="#2-语言文化：中文语境的深度理解" class="headerlink" title="2. 语言文化：中文语境的深度理解"></a>2. 语言文化：中文语境的深度理解</h3><p>Qwen系列模型在中文理解与生成方面具有显著优势。阿里巴巴通过多年的中文语料积累和模型训练，使Qwen在中文成语、俚语、文化背景等方面展现出比通用模型更深的理解力。这对于Siri这类需要”懂中国人说话方式”的产品而言，至关重要。</p><p>相比之下，即使GPT-4o或Claude在英文场景下表现优异，但在中文语境中的自然度、准确性仍与Qwen存在差距。苹果选择”本土最优解”而非”全球最强模型”，体现了其对中国市场的重视。</p><h3 id="3-生态协同：阿里AI生态的整合潜力"><a href="#3-生态协同：阿里AI生态的整合潜力" class="headerlink" title="3. 生态协同：阿里AI生态的整合潜力"></a>3. 生态协同：阿里AI生态的整合潜力</h3><p>阿里巴巴不仅提供Qwen模型，还拥有通义千问的完整生态——包括钉钉、淘宝、高德等应用场景的数据反馈闭环。这意味着Qwen在中国市场拥有持续迭代的土壤，能够根据用户反馈快速优化模型性能。</p><p>对于苹果而言，与阿里合作不仅是”买一个模型”，更是<strong>接入一个成熟的AI生态系统</strong>。未来，Apple Intelligence可能会与阿里巴巴的云服务、电商生态等深度整合，为用户提供更丰富的场景化服务。</p><h2 id="三、市场影响：苹果AI中国之路的转折点"><a href="#三、市场影响：苹果AI中国之路的转折点" class="headerlink" title="三、市场影响：苹果AI中国之路的转折点"></a>三、市场影响：苹果AI中国之路的转折点</h2><h3 id="1-对iPhone用户的价值"><a href="#1-对iPhone用户的价值" class="headerlink" title="1. 对iPhone用户的价值"></a>1. 对iPhone用户的价值</h3><p>对于中国大陆的iPhone用户来说，Apple Intelligence的本土化意味着<strong>终于能用上”完整体验”的AI功能</strong>。过去两年，许多用户不得不通过越狱、第三方工具等方式绕过限制使用AI服务，而Qwen的接入将提供官方、安全、稳定的替代方案。</p><p>特别是写作工具和Siri智能助手这类高频场景，Qwen的加入将显著提升日常使用的便利度。对于商务人士、学生群体而言，中文语境下的文本处理效率提升将是直接可见的价值。</p><h3 id="2-对AI行业格局的冲击"><a href="#2-对AI行业格局的冲击" class="headerlink" title="2. 对AI行业格局的冲击"></a>2. 对AI行业格局的冲击</h3><p>苹果选择Qwen而非其他国内大模型（如百度文心一言、讯飞星火等），释放了一个重要信号：<strong>开源&#x2F;半开源模型正在成为主流选择</strong>。Qwen作为阿里开源生态的核心资产，其技术透明度和社区活跃度使其在竞争中占据优势。</p><p>这一合作也可能引发连锁反应——其他海外科技巨头（如Google、Meta）在中国市场的AI布局或将加速推进，推动整个行业的技术迭代与合规进程。</p><h3 id="3-对阿里巴巴的战略意义"><a href="#3-对阿里巴巴的战略意义" class="headerlink" title="3. 对阿里巴巴的战略意义"></a>3. 对阿里巴巴的战略意义</h3><p>对阿里而言，与苹果的合作不仅是技术输出，更是<strong>品牌国际化</strong>的重要一步。Qwen通过Apple Intelligence触达数亿iPhone用户，将极大提升其在全球范围内的知名度和影响力。这对于Qwen与其他大模型（如GPT-4o、Claude）的竞争具有战略价值。</p><h2 id="四、挑战与展望"><a href="#四、挑战与展望" class="headerlink" title="四、挑战与展望"></a>四、挑战与展望</h2><p>当然，Apple Intelligence在中国落地仍面临诸多挑战：</p><ul><li><strong>用户体验打磨</strong>：初期版本的功能有限性可能导致用户期待落差，如何平衡”合规限制”与”功能完整性”是苹果需要解决的问题。</li><li><strong>竞争加剧</strong>：随着Apple Intelligence的推出，国内厂商如百度、讯飞、字节跳动等也将加速自身AI产品的本土化优化，市场竞争将更加激烈。</li><li><strong>生态扩展</strong>：目前Qwen仅接入Siri和写作工具，未来是否扩展到更多场景（如邮件辅助、日程管理、游戏助手等）将决定Apple Intelligence在中国市场的长期生命力。</li></ul><h2 id="结语：AI民主化的中国路径"><a href="#结语：AI民主化的中国路径" class="headerlink" title="结语：AI民主化的中国路径"></a>结语：AI民主化的中国路径</h2><p>Apple Intelligence登陆中国，标志着全球AI巨头在”本土化”道路上的又一重要里程碑。当NVIDIA用Vera Rubin构建AI工厂、AMD用MI455X挑战算力边界时，苹果选择了一条不同的路——<strong>通过合作与整合，让AI真正走进普通用户的日常生活</strong>。</p><p>Qwen与Apple Intelligence的结合，或许不是技术最强大的方案，但可能是<strong>最适合中国市场的方案</strong>。在AI从”炫技”走向”实用”的时代，这种务实的选择值得肯定。</p><hr><p><em>参考来源：China Daily《Apple will integrate Alibaba’s Qwen AI into Apple Intelligence in China》、TechWire Asia《Apple Intelligence China launch set for December with Qwen》、Lapaas Voice《Apple Intelligence Arrives in China With Alibaba’s Qwen AI Integration》（2026年10-11月）</em></p>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;h2 id=&quot;引言：苹果AI终于”说中文”了&quot;&gt;&lt;a href=&quot;#引言：苹果AI终于”说中文”了&quot; class=&quot;headerlink&quot; title=&quot;引言：苹果AI终于”说中文”了&quot;&gt;&lt;/a&gt;引言：苹果AI终于”说中文”了&lt;/h2&gt;&lt;p&gt;2026年11月1日，阿里巴巴集团与</summary>
-      
-    
-    
-    
-    <category term="前沿互联网资讯" scheme="http://coderedeng.github.io/categories/%E5%89%8D%E6%B2%BF%E4%BA%92%E8%81%94%E7%BD%91%E8%B5%84%E8%AE%AF/"/>
-    
-    
-    <category term="Apple Intelligence" scheme="http://coderedeng.github.io/tags/Apple-Intelligence/"/>
-    
-    <category term="Qwen" scheme="http://coderedeng.github.io/tags/Qwen/"/>
-    
-    <category term="人工智能" scheme="http://coderedeng.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
-    
-    <category term="中国市场" scheme="http://coderedeng.github.io/tags/%E4%B8%AD%E5%9B%BD%E5%B8%82%E5%9C%BA/"/>
     
   </entry>
   
