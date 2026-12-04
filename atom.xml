@@ -6,7 +6,7 @@
   <link href="http://coderedeng.github.io/atom.xml" rel="self"/>
   
   <link href="http://coderedeng.github.io/"/>
-  <updated>2026-12-03T14:14:35.255Z</updated>
+  <updated>2026-12-04T16:54:32.034Z</updated>
   <id>http://coderedeng.github.io/</id>
   
   <author>
@@ -15,6 +15,37 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>微软开源Sico-GUI：MIT协议的Android手机智能体家族，9B模型AndroidWorld拿下61.5%</title>
+    <link href="http://coderedeng.github.io/2026/12/05/%E5%BE%AE%E8%BD%AF%E5%BC%80%E6%BA%90Sico-GUI-MIT%E5%8D%8F%E8%AE%AEAndroid%E6%89%8B%E6%9C%BA%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%B6%E6%97%8F/"/>
+    <id>http://coderedeng.github.io/2026/12/05/%E5%BE%AE%E8%BD%AF%E5%BC%80%E6%BA%90Sico-GUI-MIT%E5%8D%8F%E8%AE%AEAndroid%E6%89%8B%E6%9C%BA%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%B6%E6%97%8F/</id>
+    <published>2026-12-04T16:46:00.000Z</published>
+    <updated>2026-12-04T16:54:32.034Z</updated>
+    
+    <content type="html"><![CDATA[<h2 id="背景：手机智能体的-闭源困境-与微软的破局">背景：手机智能体的&quot;闭源困境&quot;与微软的破局</h2><p>过去一年，AI Agent 赛道最热门的方向之一就是&quot;计算机操作智能体&quot;（Computer Use Agent）——让 AI 像人类一样看屏幕、点按钮、填表单。OpenAI 的 Operator、Anthropic 的 Computer Use、字节跳动的 UI-TARS 都在这条赛道上，但主流方案要么闭源、要么依赖云端 API，开发者很难真正&quot;拥有&quot;一个能跑在手机上的智能体。</p><p>2026 年 12 月 4 日，微软打破了这个局面：<strong>Sico 团队在 Hugging Face 上发布了 Sico-GUI 系列模型</strong>，包含 0.8B、2B、4B、9B 四个尺寸，全部采用 <strong>MIT 协议</strong>开放权重，可直接免费下载、本地部署、商用无需付费。其中最大的 Sico-GUI-9B 在 AndroidWorld 基准（116 个任务）上拿到 <strong>61.5%</strong> 的成功率，而其基座模型 Qwen3.5-9B 在同口径评测下只有 45.4%。</p><p>Sico 全称 “Symbiotic Intelligence for Co-evolution”（共生智能协同进化），是微软研究院的开源项目，目标是构建能与人类操作员共同成长的&quot;数字员工&quot;（Digital Worker），尤其面向 BPO（业务流程外包）场景。Sico-GUI 是这个平台上第一个开箱即用的智能体模型家族。</p><h2 id="核心特性：看截图、出动作、四档任选">核心特性：看截图、出动作、四档任选</h2><p>Sico-GUI 的工作方式非常直观：<strong>输入任务描述 + 当前手机截图 + 之前步骤的摘要，模型输出推理过程、步骤小结和一条 JSON 动作</strong>。动作类型只有五种：tap（点击）、type（输入）、scroll（滚动）、navigate（跳转）、answer（回答）。屏幕坐标统一归一化到 0–1000 的相对网格，与真实分辨率解耦。</p><p>四个尺寸的 AndroidWorld 表现（三次运行取平均）：</p><table><thead><tr><th>模型</th><th>Qwen3.5 基座</th><th>Sico-GUI</th><th>提升</th></tr></thead><tbody><tr><td>0.8B</td><td>12.4%</td><td>29.0%</td><td>+16.6</td></tr><tr><td>2B</td><td>12.1%</td><td>41.1%</td><td>+29.0</td></tr><tr><td>4B</td><td>37.4%</td><td>54.3%</td><td>+16.9</td></tr><tr><td>9B</td><td>45.4%</td><td>61.5%</td><td>+16.1</td></tr></tbody></table><p>值得注意的是 2B 档位的提升幅度最大（+29 个百分点）——这意味着<strong>一部中端手机级别的算力就能跑一个及格的 GUI 智能体</strong>，这对端侧 AI 落地是个积极信号。</p><p>技术规格方面：上下文长度 262,144 tokens，单次请求支持最多 5 张图片和 1 段视频，支持思考模式（thinking）。所有模型都通过 vLLM 0.24.0 提供服务，暴露 OpenAI 兼容接口，部署只需一行命令：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">vllm serve microsoft/Sico-GUI-9B \</span><br><span class="line">  --max-model-len 65536 \</span><br><span class="line">  --limit-mm-per-prompt image=5,video=1</span><br></pre></td></tr></table></figure><p>控制真机或模拟器则用微软配套的 <a href="https://github.com/microsoft/Sico/tree/main/evolution/model-evolver/sico-gui">Sico-GUI harness</a>，它负责 ADB 连接、动作执行和逐步循环——每一步都是单轮请求，把当前截图和历史摘要喂给模型，拿到 JSON 动作后通过 ADB 执行，如此往复。</p><h2 id="技术分析：数据-模型协同进化（Data–Model-Co-Evolution）">技术分析：数据-模型协同进化（Data–Model Co-Evolution）</h2><p>Sico-GUI 最有含金量的不是分数，而是训练方法。微软没有采用传统的&quot;人工标注 + SFT&quot;路线，而是跑了<strong>七轮数据-模型协同进化</strong>：</p><ol><li><strong>自举生成</strong>：模型先拿基座权重在 Android 环境中尝试任务，把成功的交互轨迹收集为训练数据（最后一轮 89,577 条样本中有 74,228 条来自智能体自己的任务尝试）；</li><li><strong>屏幕理解补强</strong>：另外生成 15,349 条样本，专门训练模型对 UI 元素、坐标和布局的理解；</li><li><strong>七轮迭代</strong>：2026 年 10 月至 11 月间循环七轮，每轮三个 epoch，用进化后的模型生成更好的数据，再用新数据训练更强的模型；</li><li><strong>LoRA 微调</strong>：冻结视觉编码器，只训练语言层，基于 Qwen3.5 系列做 LoRA。</li></ol><p>整个训练只用了 6–8 块 NVIDIA H20 GPU，总耗时约 3–5 天（0.8B 1.5 天到 9B 4.5 天）。这个成本对大厂来说是九牛一毛，但它验证了一条重要路线：<strong>GUI 智能体的能力瓶颈不在参数量，而在交互数据的规模与质量</strong>——而交互数据可以自我生产。</p><h3 id="冷静看待：三个-caveat">冷静看待：三个 caveat</h3><p>尽管 MIT 协议和完整训练配方在开源智能体领域已是标杆，仍有几点需要冷静看待：</p><ul><li><strong>基准污染嫌疑</strong>：有分析指出，Sico-GUI 训练所用的应用与 AndroidWorld 评测应用存在重合，61.5% 的分数可能部分来自记忆而非泛化；</li><li><strong>过度自信问题</strong>：评测中模型约四分之一的&quot;任务完成&quot;声明实际是错的——这是所有 GUI Agent 的通病（模型误判任务已达成）；</li><li><strong>平台局限</strong>：Sico-GUI 只支持 Android，桌面和 Web 不在射程内；同时期阿里系的 GUI-Owl 等模型在部分口径下报告了更高分数。</li></ul><h2 id="影响与展望">影响与展望</h2><p>Sico-GUI 的意义可以从三个层面看：</p><p><strong>对开发者</strong>：MIT 协议 + 完整训练配方 + 开源 harness，意味着任何人都可以复现、微调、商用。想做一个自己的手机自动化助手（自动订票、批量填表、无障碍辅助），第一次有了&quot;零许可成本&quot;的起点。0.8B/2B 版本甚至为端侧部署打开了大门。</p><p><strong>对行业</strong>：微软选择基于阿里的 Qwen3.5 做微调并全量开源，这个姿态本身就有信号意义——在模型层竞争白热化的今天，“用对手的基座、以对手都能接受的协议开放”，把战场拉到应用生态和数字员工平台层面。</p><p><strong>对研究</strong>：数据-模型协同进化证明了 GUI Agent 的数据飞轮可以自转。如果这个范式成立，下一步自然是跨平台泛化（桌面、Web、跨应用长链路任务）和降低&quot;虚假完成&quot;率——这两件事将决定手机智能体从演示走向生产的速度。</p><p>权重已经开放，harness 已经开源。手机智能体的&quot;iPhone 时刻&quot;未必是某家闭源巨头的发布会，也可能就是这样一个 MIT 协议的模型卡片。</p><hr><p><em>参考来源：<a href="https://huggingface.co/microsoft/Sico-GUI-9B">Sico-GUI-9B 模型卡</a>、<a href="https://github.com/microsoft/Sico">microsoft/Sico GitHub</a>、Microsoft Research Sico 项目页</em></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h2 id=&quot;背景：手机智能体的-闭源困境-与微软的破局&quot;&gt;背景：手机智能体的&amp;quot;闭源困境&amp;quot;与微软的破局&lt;/h2&gt;
+&lt;p&gt;过去一年，AI Agent 赛道最热门的方向之一就是&amp;quot;计算机操作智能体&amp;quot;（Computer Use Agent）——让</summary>
+      
+    
+    
+    
+    <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
+    
+    
+    <category term="AI前沿" scheme="http://coderedeng.github.io/tags/AI%E5%89%8D%E6%B2%BF/"/>
+    
+    <category term="智能体" scheme="http://coderedeng.github.io/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
+    <category term="微软" scheme="http://coderedeng.github.io/tags/%E5%BE%AE%E8%BD%AF/"/>
+    
+    <category term="GUI-Agent" scheme="http://coderedeng.github.io/tags/GUI-Agent/"/>
+    
+  </entry>
   
   <entry>
     <title>亚马逊发布Ergo：1.1万亿参数开源权重模型，2200 Token/s推理速度重塑Agent格局</title>
@@ -563,35 +594,6 @@
     <category term="AI基础设施" scheme="http://coderedeng.github.io/tags/AI%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/"/>
     
     <category term="机密计算" scheme="http://coderedeng.github.io/tags/%E6%9C%BA%E5%AF%86%E8%AE%A1%E7%AE%97/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Orkas开源AI团队：本地优先的多智能体桌面革命，9K Star引爆GitHub</title>
-    <link href="http://coderedeng.github.io/2026/11/08/Orkas%E5%BC%80%E6%BA%90AI%E5%9B%A2%E9%98%9F-%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88%E7%9A%84%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E6%A1%8C%E9%9D%A2%E9%9D%A9%E5%91%BD/"/>
-    <id>http://coderedeng.github.io/2026/11/08/Orkas%E5%BC%80%E6%BA%90AI%E5%9B%A2%E9%98%9F-%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88%E7%9A%84%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E6%A1%8C%E9%9D%A2%E9%9D%A9%E5%91%BD/</id>
-    <published>2026-11-08T02:00:00.000Z</published>
-    <updated>2026-11-17T00:46:18.021Z</updated>
-    
-    <content type="html"><![CDATA[<h2 id="引言：当-单模型对话-遇到上下文坍塌的瓶颈">引言：当&quot;单模型对话&quot;遇到上下文坍塌的瓶颈</h2><p>2026年10月底，GitHub Trending榜单上出现了一个令人瞩目的新项目——<strong>Orkas</strong>（<code>Orkas-AI/Orkas</code>）。短短不到六个月公开历史，它累计获得了<strong>9,000+ GitHub Stars</strong>，并在10月28日至11月3日期间单日新增超过1,000 Star，成为AI Agent领域增长最快的开源项目之一。</p><p>Orkas的定位很直接：<strong>它是一个开放源码、本地优先的桌面AI协作客户端</strong>。但它的创新之处在于——不是让你和一个Chatbot对话，而是让一个&quot;指挥官&quot;（Commander）Agent协调<strong>16个内置专家智能体</strong>， plus 你已有的Claude Code、Codex、OpenCode等CLI工具，共同完成复杂任务。</p><p>这标志着AI工具从&quot;单模型助手&quot;向&quot;多智能体团队&quot;的范式转变正在加速落地。</p><h2 id="Orkas的核心架构：对话即编排">Orkas的核心架构：对话即编排</h2><h3 id="痛点一：单一Chatbot的上下文坍塌">痛点一：单一Chatbot的上下文坍塌</h3><p>当你让ChatGPT或Claude Desktop完成一个复合任务——比如&quot;调研竞品→写报告→配图→出PPT&quot;——所有中间产物都堆在同一个超长对话里。随着上下文越来越长，模型越来越糊涂，前面塞进去的资料在后半段被&quot;挤出去&quot;。这就是Orkas创始团队在Reddit r/AI_Agents发布贴中提到的**“单Agent多步任务的上下文膨胀”**问题。</p><h3 id="痛点二：框架类工具的代码门槛">痛点二：框架类工具的代码门槛</h3><p>LangChain、CrewAI等框架很强大，但它们是Python/JS库，你必须写编排代码、定义Crew、调试Tool Calling。对产品经理、独立开发者、内容创作者来说，门槛高到不实用。</p><h3 id="Orkas的解决方案：桌面GUI-多Agent编排-本地优先">Orkas的解决方案：桌面GUI + 多Agent编排 + 本地优先</h3><p>Orkas用Electron构建了一个类似ChatGPT客户端的桌面应用，但背后是一个完整的智能体编排系统：</p><ol><li><strong>Commander Agent</strong>：你的&quot;总指挥&quot;，通过自然语言对话接收目标，将其拆解为to-dos，并分派给合适的专家Agent。</li><li><strong>16个内置 specialist agents</strong>：涵盖视频制作（VideoStudio）、语音合成（VoiceStudio）、图像生成（ImageStudio）、深度研究（DeepResearcher）、SEO分析、股票分析、内容写作、PPT制作、UI设计、产品开发、办公文档处理等场景。</li><li><strong>外部CLI Agent集成</strong>：Orkas可以启动你已安装的Claude Code、Codex、OpenCode、OpenClaw、Hermes-Agent等作为本地会话，与内置Agent协同工作。</li><li><strong>项目制记忆</strong>：每个项目持有目标、规则、记忆和文件，新对话可以接续旧进度，避免上下文丢失。</li></ol><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Orkas的工作流示例</span></span><br><span class="line">用户：<span class="string">&quot;帮我调研NVIDIA Vera Rubin架构，生成一份技术报告和一个PPT&quot;</span></span><br><span class="line"></span><br><span class="line">Commander拆解为：</span><br><span class="line">1. DeepResearcher → 搜索并整理Vera Rubin技术细节</span><br><span class="line">2. ContentWriter → 基于研究结果撰写报告</span><br><span class="line">3. PptMaker → 将报告转化为PPT幻灯片</span><br><span class="line">4. ImageStudio → 为PPT生成配图</span><br></pre></td></tr></table></figure><h2 id="技术亮点：本地优先架构的设计哲学">技术亮点：本地优先架构的设计哲学</h2><p>Orkas最引人注目的设计是<strong>本地优先（Local-First）</strong>。这意味着：</p><ul><li><strong>数据留在本机</strong>：对话、文件、知识库、自定义Agent全部存储在用户硬盘上，默认不上传云端。</li><li><strong>模型调用直连</strong>：使用用户自己的API Key（Claude、OpenAI、Gemini、DeepSeek、Qwen等），模型流量不经过Orkas服务器。</li><li><strong>MIT开源协议</strong>：代码完全公开，用户可以审计每一个Agent和Skill的行为。</li></ul><p>这种设计回应了当前AI工具领域的三大焦虑：<strong>上下文管理成本</strong>、<strong>框架使用门槛</strong>、<strong>数据隐私风险</strong>。Orkas试图在&quot;易用性&quot;、&quot;强大能力&quot;和&quot;隐私控制&quot;之间找到平衡点。</p><h2 id="Orkas-vs-竞品：差异化定位">Orkas vs 竞品：差异化定位</h2><table><thead><tr><th>维度</th><th>Orkas</th><th>Claude Code / Cursor</th><th>LangChain / CrewAI</th></tr></thead><tbody><tr><td>交互方式</td><td>自然语言对话</td><td>IDE集成/终端</td><td>代码编排</td></tr><tr><td>智能体数量</td><td>16+内置+外部CLI</td><td>单模型为主</td><td>可自定义多Agent</td></tr><tr><td>数据存放</td><td>本地优先</td><td>云端/本地混合</td><td>开发者自行管理</td></tr><tr><td>目标用户</td><td>非技术背景用户</td><td>开发者</td><td>工程师</td></tr></tbody></table><p>Orkas的独特之处在于它<strong>把原本只属于LangChain/CrewAI的多智能体编排，第一次以&quot;对话即调度&quot;的方式搬到了普通人桌面</strong>。你不需要写一行代码，只需要告诉Commander你想要什么，剩下的交给它去协调。</p><h2 id="GitHub-Trending背后的趋势信号">GitHub Trending背后的趋势信号</h2><p>Orkas在GitHub上的爆发式增长（10月28日单日+691 Star，29日+1,013 Star，30日+1,019 Star，31日+1,201 Star）反映了几个重要趋势：</p><p><strong>第一，AI Agent从&quot;技术实验&quot;走向&quot;生产力工具&quot;</strong>。过去两年，Agent框架主要被工程师用于构建定制化应用。Orkas的出现表明，普通用户也开始需要&quot;即开即用&quot;的多智能体协作工具。</p><p><strong>第二，本地优先成为隐私敏感场景的刚需</strong>。随着数据合规要求日益严格，企业和个人用户对&quot;数据留在本机&quot;的需求持续增长。Orkas的本地架构恰好切中了这一痛点。</p><p><strong>第三，&quot;对话即编排&quot;降低Agent使用门槛</strong>。传统多智能体系统需要复杂的代码配置，而Orkas用自然语言对话实现了同样的编排能力——这类似于Apple M系列芯片用统一内存架构简化了数据搬运，Orkas用对话简化了Agent协调。</p><h2 id="挑战与展望">挑战与展望</h2><p>当然，Orkas也面临挑战：</p><ul><li><strong>Linux支持延迟</strong>：首发仅支持macOS和Windows，Linux用户需要等待后续版本。</li><li><strong>生态成熟度</strong>：30+ Agent和46+ Skill的市场仍在早期，覆盖场景有限。</li><li><strong>性能权衡</strong>：多Agent协调带来的延迟和成本是否可接受，仍需大规模用户验证。</li></ul><p>展望未来，Orkas代表的&quot;本地优先多智能体桌面&quot;范式可能会成为AI工具的重要分支。当NVIDIA用Vera Rubin构建&quot;AI工厂&quot;、AMD用MI455X挑战算力边界时，Orkas告诉我们：<strong>真正的智能不仅在于算力规模，更在于如何让多个智能体高效协作</strong>——而这，或许才是Agentic AI走向生产级的关键拼图。</p><hr><p><em>参考来源：Orkas-AI/Orkas GitHub仓库、Trendshift GitHub趋势分析、<a href="http://explainx.ai">explainx.ai</a> Orkas深度评测、GitHub Trending历史数据（2026年10-11月）</em></p>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;h2 id=&quot;引言：当-单模型对话-遇到上下文坍塌的瓶颈&quot;&gt;引言：当&amp;quot;单模型对话&amp;quot;遇到上下文坍塌的瓶颈&lt;/h2&gt;
-&lt;p&gt;2026年10月底，GitHub Trending榜单上出现了一个令人瞩目的新项目——&lt;strong&gt;Orkas&lt;/strong&gt;（&lt;co</summary>
-      
-    
-    
-    
-    <category term="热门开源项目" scheme="http://coderedeng.github.io/categories/%E7%83%AD%E9%97%A8%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"/>
-    
-    
-    <category term="开源项目" scheme="http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"/>
-    
-    <category term="AI Agent" scheme="http://coderedeng.github.io/tags/AI-Agent/"/>
-    
-    <category term="多智能体系统" scheme="http://coderedeng.github.io/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F/"/>
     
   </entry>
   
