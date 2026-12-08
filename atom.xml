@@ -6,7 +6,7 @@
   <link href="http://coderedeng.github.io/atom.xml" rel="self"/>
   
   <link href="http://coderedeng.github.io/"/>
-  <updated>2026-12-07T14:49:03.882Z</updated>
+  <updated>2026-12-08T14:08:11.088Z</updated>
   <id>http://coderedeng.github.io/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>icm-architect爆火：用文件夹结构替代多智能体框架的开源Agent-Skills</title>
+    <link href="http://coderedeng.github.io/2026/12/08/icm-architect%E7%88%86%E7%81%AB%EF%BC%9A%E6%96%87%E4%BB%B6%E5%A4%B9%E7%BB%93%E6%9E%84%E5%8D%B3%E6%99%BA%E8%83%BD%E4%BD%93%E6%9E%B6%E6%9E%84%E7%9A%84%E5%BC%80%E6%BA%90Agent-Skills/"/>
+    <id>http://coderedeng.github.io/2026/12/08/icm-architect%E7%88%86%E7%81%AB%EF%BC%9A%E6%96%87%E4%BB%B6%E5%A4%B9%E7%BB%93%E6%9E%84%E5%8D%B3%E6%99%BA%E8%83%BD%E4%BD%93%E6%9E%B6%E6%9E%84%E7%9A%84%E5%BC%80%E6%BA%90Agent-Skills/</id>
+    <published>2026-12-08T14:00:00.000Z</published>
+    <updated>2026-12-08T14:08:11.088Z</updated>
+    
+    <content type="html"><![CDATA[<p>2026年12月初的 GitHub Trending 榜单出现了一个有趣的现象：一个名为 <strong>icm-architect</strong> 的仓库登顶 AI Agent 分类 star 增速榜——单日新增约 1,300 颗星，累计超过 9,600 颗，社区观测甚至记录了它单日暴涨 2,810 颗星的时刻。它不是一个框架，不是一个模型，而是一个 <strong>Agent Skill（智能体技能包）</strong>：一个文件夹加一份 <code>SKILL.md</code>。它的核心主张只有一句话——<strong>文件夹结构本身就是智能体架构</strong>。</p><h2 id="背景：多智能体框架的-多余-编排">背景：多智能体框架的&quot;多余&quot;编排</h2><p>icm-architect 背后是一篇 2026 年 3 月发表于 arXiv 的论文《Interpretable Context Methodology: Folder Structure as Agentic Architecture》（arXiv:2603.16021，作者 Jake Van Clief 与 David McDermott）。论文指出：当前主流的 Agent 编排方式是用多智能体框架通过代码来管理上下文传递、记忆、错误处理和步骤协调。这套方式在复杂并发系统里表现很好，<strong>但对于&quot;每一步都需要人来审核产出&quot;的顺序型工作流来说，框架引入了问题根本不需要的工程开销</strong>。</p><p>作者把这套方法命名为 ICM（Interpretable Context Methodology，可解释上下文方法论）：用文件系统结构取代编排代码——编号文件夹代表阶段，纯 Markdown 文件承载提示词和上下文，告诉单个 AI Agent 在每一步该扮演什么角色；不需要 AI 的机械性工作交给本地脚本处理。最终效果是：<strong>一个 Agent 在正确的时刻读正确的文件，就能完成本来需要多智能体框架才能完成的工作</strong>。</p><h2 id="核心特性：一个技能包，两种模式，三种原语">核心特性：一个技能包，两种模式，三种原语</h2><p>icm-architect 遵循开放的 <a href="https://agentskills.io">Agent Skills</a> 格式，任何能读 <code>SKILL.md</code> 的智能体都能使用它——Codex、Gemini CLI、Hermes Agent、Claude Code、Cursor、GitHub Copilot 全都在支持列表里，MIT 协议，不依赖任何单一厂商。</p><p><strong>两种工作模式：</strong></p><ul><li><strong>Build（构建）</strong>：从你描述工作方式的文字中抽取结构——哪些阶段、哪些检查点、什么是稳定配置、什么是每次运行的产物——然后选择一种形态，搭出能承载它的最小工作区。</li><li><strong>Restructure（重构）</strong>：审计一个现有文件夹，把每个文件分类（目录/契约/工厂/产物/死文件），找出所有指向它的引用，提出迁移映射图供人审批，然后执行迁移并验证。这对被&quot;AI 垃圾&quot;淹没的 Obsidian 笔记库和代码仓库尤其有用。</li></ul><p><strong>三种原语</strong>构成所有工作区：<strong>sequence</strong>（编号步骤序列，每一步的输出是下一步的输入）、<strong>shelf</strong>（一组同构文件的文件夹）、<strong>catalog</strong>（向下指向的小文件）。在原语之上的<strong>五种形态</strong>是可以互相嵌套的&quot;配方&quot;：Pipeline（流水线）、Record library（记录库）、Knowledge bundle（知识包，支持从对话记录和研究材料构建，每条引用都会对照原文核验）、Context map（上下文地图）和 System map（系统地图）。</p><p>两个值得注意的工程设计：</p><ol><li><strong>每一步都以 check 收尾</strong>——由人、脚本或小模型来把关，确保错误在下一步放大之前就被抓住；</li><li><strong>walk test（行走测试）验证</strong>——把结果交给一个没有任何记忆的 Agent，它必须仅凭文件夹里的文件完成定位、执行和状态汇报。过不了 walk test 的工作区不算合格。</li></ol><h2 id="技术分析：Unix-智慧在-Agent-时代的复活">技术分析：Unix 智慧在 Agent 时代的复活</h2><p>ICM 的方法论并非凭空发明，论文自己承认它借用了四个经典思想：Unix 管道设计、模块化分解、多趟编译（multi-pass compilation）和文学化编程（literate programming）。icm-architect 是这套方法论的&quot;施工工具&quot;——技能包里的 <code>references/</code> 目录存放细节文档，<code>assets/templates/</code> 提供空白模板，<code>scripts/</code> 提供纯标准库的 Python 3 脚本（校验链接与输入路径、把多个工作区渲染成交互式关系图、生成索引、核对引用出处），Agent 没有 shell 环境时可以跳过脚本直接用文件。</p><p>安装极其简单，技能文件夹放进对应客户端的 skills 目录即可：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Codex / Gemini CLI：放一份，多处共享</span></span><br><span class="line"><span class="built_in">mkdir</span> -p ~/.agents/skills &amp;&amp; <span class="built_in">cp</span> -r icm-architect ~/.agents/skills/</span><br><span class="line"></span><br><span class="line"><span class="comment"># Hermes Agent：~/.hermes/skills/ 或在配置里加 skills.external_dirs</span></span><br><span class="line"><span class="comment"># Claude Code：~/.claude/skills/ 或项目内 .claude/skills/</span></span><br><span class="line"><span class="comment"># Claude 桌面应用：把文件夹 zip 后在 Customize → Skills 上传</span></span><br></pre></td></tr></table></figure><p>之后对任意 Agent 说一句 “ICM this” 或 “build me a workspace for X” 即可。产出的工作区以 <code>AGENTS.md</code> 作为入口文件——这是当前多数 Agent 默认读取的文件名；找别的名字的客户端会得到一行指向它的指针。</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">my-pipeline/          # 一个 ICM 工作区</span><br><span class="line">├── AGENTS.md         # 入口：Agent 读这里开始工作</span><br><span class="line">├── 01-research/      # sequence：编号 = 阶段顺序</span><br><span class="line">├── 02-draft/         # 上一步的输出 = 这一步的输入</span><br><span class="line">├── 03-review/        # 每步末尾的 check 点</span><br><span class="line">├── _tools/           # 可选 Python 脚本：链接校验、图谱渲染</span><br><span class="line">└── _catalog/         # catalog：向下指向的小索引文件</span><br></pre></td></tr></table></figure><h2 id="影响与未来展望">影响与未来展望</h2><p>icm-architect 的爆火踩中了 Agent 生态的一个真实痛点：<strong>编排复杂度正在超越任务本身的需求</strong>。LangGraph、AutoGen 式框架解决的是并发与状态机问题，但当工作流本质上是&quot;顺序执行 + 逐步人审&quot;时，框架代码成了纯负债。而 ICM 给出的答案是：把状态放进文件系统，让&quot;架构&quot;变成人可以直接打开浏览的东西——这正是它名字里 “Interpretable”（可解释）的含义：任何人打开任意文件夹，就能看到系统当前处于什么状态。</p><p>这也与 2026 年下半年的 Agent 工具趋势同频：微软的 FreeHand 用约 200 词的提示词加一个 bash 工具做 Agent harness，mini-swe-agent 用 100 行代码拿下 SWE-bench 74%+——<strong>&quot;极简 harness + 结构化上下文&quot;正在与&quot;重型框架&quot;分庭抗礼</strong>。当模型足够聪明、上下文足够可解释时，写在代码里的编排逻辑反而是对模型能力的浪费。</p><p>值得关注的后续方向：ICM 工作区能否成为跨 Agent 的通用状态层（Codex 构建、Gemini CLI 续跑、Hermes 审计）？社区已出现围绕它的模板市场与图谱工具雏形。如果&quot;文件夹即架构&quot;成为共识，Agent 项目的可维护性将第一次和 Obsidian 笔记库一样直观。</p><p>项目地址：<a href="https://github.com/RinDig/icm-architect">github.com/RinDig/icm-architect</a>（MIT 协议）</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;2026年12月初的 GitHub Trending 榜单出现了一个有趣的现象：一个名为 &lt;strong&gt;icm-architect&lt;/strong&gt; 的仓库登顶 AI Agent 分类 star 增速榜——单日新增约 1,300 颗星，累计超过 9,600 颗，社区观测甚</summary>
+      
+    
+    
+    
+    <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
+    
+    
+    <category term="AI前沿" scheme="http://coderedeng.github.io/tags/AI%E5%89%8D%E6%B2%BF/"/>
+    
+    <category term="GitHub开源项目" scheme="http://coderedeng.github.io/tags/GitHub%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"/>
+    
+    <category term="Agent架构" scheme="http://coderedeng.github.io/tags/Agent%E6%9E%B6%E6%9E%84/"/>
+    
+  </entry>
   
   <entry>
     <title>Ai2开源MolmoWeb 2：纯截图驱动的视觉网页智能体家族，4B到27B全开源</title>
@@ -566,33 +594,6 @@
     <category term="开源项目" scheme="http://coderedeng.github.io/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"/>
     
     <category term="AIGC视频" scheme="http://coderedeng.github.io/tags/AIGC%E8%A7%86%E9%A2%91/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>腾讯混元 Hy4 flash 发布：224B 总参数、12B 激活，多模态办公的&quot;性价比之王&quot;</title>
-    <link href="http://coderedeng.github.io/2026/11/17/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83Hy4-flash%E5%8F%91%E5%B8%83%EF%BC%9A12B%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0%E7%9A%84%E5%A4%9A%E6%A8%A1%E6%80%81%E5%8A%9E%E5%85%AC%E6%80%A7%E4%BB%B7%E6%AF%94%E4%B9%8B%E7%8E%8B/"/>
-    <id>http://coderedeng.github.io/2026/11/17/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83Hy4-flash%E5%8F%91%E5%B8%83%EF%BC%9A12B%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0%E7%9A%84%E5%A4%9A%E6%A8%A1%E6%80%81%E5%8A%9E%E5%85%AC%E6%80%A7%E4%BB%B7%E6%AF%94%E4%B9%8B%E7%8E%8B/</id>
-    <published>2026-11-17T15:35:00.000Z</published>
-    <updated>2026-11-17T16:41:47.310Z</updated>
-    
-    <content type="html"><![CDATA[<h1 id="腾讯混元-Hy4-flash-发布：224B-总参数、12B-激活，多模态办公的-性价比之王">腾讯混元 Hy4 flash 发布：224B 总参数、12B 激活，多模态办公的&quot;性价比之王&quot;</h1><h2 id="背景：旗舰之后的-走量担当">背景：旗舰之后的&quot;走量担当&quot;</h2><p>11 月 4 日，腾讯刚刚发布了开源旗舰模型 Hy4——它跻身世界领先开源模型行列，在 Artificial Analysis Intelligence Index 上位列中国模型第二、Agent Arena 榜单开源模型第一。而仅仅十二天后（11 月 16 日），腾讯混元团队又甩出了一张更务实的牌：<strong>Hy4 flash</strong>。</p><p>定位非常明确：不是再卷一次智能上限，而是做&quot;迄今为止性价比最高的 Hy 模型&quot;。官方推荐用它承担深度搜索、文档处理、PPT 生成、简单前端展示和 computer use 等日常高频任务，把长程软件工程这类硬骨头留给旗舰 Hy4。这几乎是所有大模型厂商正在走的路线——<strong>旗舰树品牌，flash 走量赚钱</strong>。</p><h2 id="核心规格：224B-总参数，只激活-12B">核心规格：224B 总参数，只激活 12B</h2><p>Hy4 flash 的关键数字值得逐一看：</p><table><thead><tr><th>维度</th><th>数据</th></tr></thead><tbody><tr><td>总参数</td><td>224B（含 64B Engram 参数）</td></tr><tr><td>激活参数</td><td>仅 12B</td></tr><tr><td>上下文</td><td>最高 1M tokens</td></tr><tr><td>模态</td><td>多模态输入</td></tr><tr><td>API 定价</td><td>输入 $0.070/M、输出 $0.281/M、缓存输入 $0.003/M</td></tr></tbody></table><p>最激进的是激活参数比例：224B 总盘子里每次推理只点亮 12B，稀疏度超过 94%。作为参照，旗舰 Hy4 是 770B 总参、49B 激活——flash 版用约四分之一的总参数和不到四分之一的激活量，换来了官方口径&quot;整体效果略优于 Hy4 Preview&quot;的结果。</p><p>而其中 64B 是 <strong>Engram 条件记忆参数</strong>——这部分参数不走常规注意力计算路径，而是以&quot;查表式&quot;方式存储高频知识片段：当输入中出现某个触发模式时，对应的记忆槽位才被读取和激活，其余时间完全不占算力。这种设计把&quot;记住事实&quot;和&quot;推理生成&quot;解耦了——模型不再需要靠反复的注意力计算去&quot;回忆&quot;一个固定答案，直接查表即可。这就是为什么它敢把 KV cache 压缩到 Hy3 的 1/24、Hy4 的 1/6：混合注意力 + LatentMoE + Engram 三件套联手，把长上下文的显存开销砍到了极致。对 1M token 上下文场景来说，KV cache 每缩小一倍，能同时服务的并发请求就翻倍——这直接决定了推理成本的下限。</p><h2 id="技术分析：从预训练到推理的全链路工程">技术分析：从预训练到推理的全链路工程</h2><p>官方罕见地披露了完整的工程链路，信息量不小：</p><p><strong>预训练阶段</strong>，团队做了大量 scaling ladder（规模阶梯）实验来验证性能符合预期——这在闭源厂商里并不常见，说明 Engram 这类非标准架构需要反复校准缩放规律。</p><p><strong>后训练阶段</strong>直接继承 Hy4 的架构与通用智能，强化学习把平均端到端任务输出 token 砍掉了一半。对办公场景来说，这意味着模型学会&quot;少废话、多交付&quot;——PPT 不再注水，文档不再车轱辘话。</p><p><strong>评测体系</strong>是我最感兴趣的部分。团队自建了 <strong>WorkIndex</strong> 内部基准，覆盖 PPT 创建与编辑、文档编辑、表格修复、音视频处理、视觉理解等 WorkBuddy 真实办公任务，配合人工评审，考核的是交付质量、单轮输出长度和任务周转时间，而不是脱离日常工作的公开跑分。外部则用 DeepSWE、ProgramBench、Terminal-Bench 4.0、APEX-Agents、AutomationBench、HLE、OSWorld 2.1 七个 Agent 评测集交叉验证。</p><p><strong>推理侧</strong>，megakernel 优化 + 4-bit 量化 + DFly 技术组合拳，把解码速度推到了 <strong>150 tokens/s 以上</strong>。配合极低的激活参数，单任务成本被压到 Hy4 Preview（770B 总参/49B 激活）的 1/13、Hy4 的 1/20、DeepSeek-V4.1-Flash-1017 峰值时段的 1/8。</p><p>开发者可以直接通过 OpenAI 兼容接口调用：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> openai <span class="keyword">import</span> OpenAI</span><br><span class="line"></span><br><span class="line">client = OpenAI(</span><br><span class="line">    base_url=<span class="string">&quot;https://api.tokenhub.tencent.com/v1&quot;</span>,  <span class="comment"># TokenHub 端点</span></span><br><span class="line">    api_key=<span class="string">&quot;&lt;your-key&gt;&quot;</span>,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">resp = client.chat.completions.create(</span><br><span class="line">    model=<span class="string">&quot;hy4-flash&quot;</span>,</span><br><span class="line">    messages=[&#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;把这份季度报表整理成 5 页 PPT 大纲&quot;</span>&#125;],</span><br><span class="line">)</span><br><span class="line"><span class="built_in">print</span>(resp.choices[<span class="number">0</span>].message.content)</span><br></pre></td></tr></table></figure><h2 id="盲测数据：逼近-Claude-Haiku-5-5-的满意度">盲测数据：逼近 Claude Haiku 5.5 的满意度</h2><p>最有说服力的不是跑分，而是腾讯自己人的盲测：<strong>85 名内部 WorkBuddy 用户、27 个类别、259 个真实任务</strong>的双盲对比中，Hy4 flash 的用户满意度接近 Claude Haiku 5.5，同时是所有参评模型中单任务成本最低、完成速度最快的一个。</p><p>这个结果值得玩味——它暗示在&quot;日常办公&quot;这个细分战场上，模型能力的边际收益已经很小，<strong>响应速度 + 输出克制 + 价格</strong>才是决定体验的三驾马车。</p><h2 id="竞争格局：flash-档位的价格战升级">竞争格局：flash 档位的价格战升级</h2><p>把 Hy4 flash 放进当前的 flash 档位坐标系里看，它的进攻性相当明显。DeepSeek-V4.1-Flash-1017 是过去几个月小模型市场的价格锚点——腾讯给出的数据是单任务成本只有前者的 1/8（Max 档峰值时段口径）。Claude Haiku 5.5 在 10 月以&quot;90% 降价 + 可调思考档位&quot;守住了小模型市场，而 Hy4 flash 的盲测满意度已经逼近它，价格却低一个量级。</p><p>更值得注意的是架构层面的差异化。各家 flash 模型基本都在&quot;缩小旗舰&quot;这条路上内卷——参数砍一半、蒸馏一下、量化部署。Hy4 flash 则换了条路：不追求和旗舰同构，而是用 Engram 条件记忆 + LatentMoE 重新设计计算路径，把&quot;知识存储&quot;从算力密集型的注意力计算中剥离出来。如果这条路线被验证有效，它可能成为下一代小模型架构的参考模板——毕竟开源承诺意味着所有竞争者都能直接拆解学习。</p><h2 id="影响与展望">影响与展望</h2><p>Hy4 flash 已全量上线腾讯云 TokenHub、WorkBuddy、元宝、企业微信、QQ、ima 和 Marvis，OpenRouter 接入在即；11 月 30 日前 WorkBuddy 免费使用，TokenHub 五折。更关键的是，腾讯明确表态<strong>将开源 Hy4 flash 并持续高频迭代</strong>。</p><p>如果兑现，2026 年下半年的开源小模型战场将迎来一位重量级选手：1M 上下文 + 多模态 + 150 tok/s 解码速度 + 办公场景深度优化，这套组合拳直接对标 DeepSeek-V4.1-Flash 和各家 flash 档位模型。大模型竞争的下半场，胜负手正在从&quot;谁更聪明&quot;滑向&quot;谁更便宜、更快、更能干活&quot;——腾讯这一手，显然是冲着后者去的。</p><hr><p><em>参考来源：Tencent 官方新闻稿《Tencent Launches Hy4 flash to Power High-Speed, Cost-Efficient AI Deployment for Everyday Workflows》（2026-11-16）、腾讯云技术百科混元 Hy4 flash 词条、腾讯混元官方博客。</em></p>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;h1 id=&quot;腾讯混元-Hy4-flash-发布：224B-总参数、12B-激活，多模态办公的-性价比之王&quot;&gt;腾讯混元 Hy4 flash 发布：224B 总参数、12B 激活，多模态办公的&amp;quot;性价比之王&amp;quot;&lt;/h1&gt;
-&lt;h2 id=&quot;背景：旗舰之后的-走量担当</summary>
-      
-    
-    
-    
-    <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
-    
-    
-    <category term="AI前沿" scheme="http://coderedeng.github.io/tags/AI%E5%89%8D%E6%B2%BF/"/>
-    
-    <category term="腾讯混元" scheme="http://coderedeng.github.io/tags/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83/"/>
     
   </entry>
   
