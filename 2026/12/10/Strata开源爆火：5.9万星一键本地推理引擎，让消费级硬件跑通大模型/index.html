@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型 | Deng的博客</title><meta name="author" content="Evan Deng"><meta name="copyright" content="Evan Deng"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="背景：本地AI的&quot;最后一公里&quot; 过去两年，大模型的主战场在云端——几百 GB HBM 的服务器机柜、按 token 计费的 API、动辄数十毫秒的首字延迟。但当 AI Agent 开始长时间跑循环、当开发者需要隐私敏感的本地编程助手、当消费级显卡用户想跑 350 亿参数的 MoE 模型时，云方案暴露出成本、隐私与延迟三重瓶颈。 GitHub 上的 Strata（Niko1221">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型">
+<meta property="og:url" content="http://coderedeng.github.io/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/index.html">
+<meta property="og:site_name" content="Deng的博客">
+<meta property="og:description" content="背景：本地AI的&quot;最后一公里&quot; 过去两年，大模型的主战场在云端——几百 GB HBM 的服务器机柜、按 token 计费的 API、动辄数十毫秒的首字延迟。但当 AI Agent 开始长时间跑循环、当开发者需要隐私敏感的本地编程助手、当消费级显卡用户想跑 350 亿参数的 MoE 模型时，云方案暴露出成本、隐私与延迟三重瓶颈。 GitHub 上的 Strata（Niko1221">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://coderedeng.github.io/img/cover42.png">
+<meta property="article:published_time" content="2026-12-10T14:05:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T14:13:54.231Z">
+<meta property="article:author" content="Evan Deng">
+<meta property="article:tag" content="AI前沿">
+<meta property="article:tag" content="开源项目">
+<meta property="article:tag" content="本地推理">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://coderedeng.github.io/img/cover42.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型",
+  "url": "http://coderedeng.github.io/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/",
+  "image": "http://coderedeng.github.io/img/cover42.png",
+  "datePublished": "2026-12-10T14:05:00.000Z",
+  "dateModified": "2026-12-10T14:13:54.231Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Evan Deng",
+      "url": "http://coderedeng.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="http://coderedeng.github.io/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Deng的博客" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar_20260807.jpg" onerror="this.onerror=null;this.src='/img/avatar.png'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">198</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">220</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">13</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-th"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/cover42.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Deng的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-th"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-10T14:05:00.000Z" title="发表于 2026-12-10 22:05:00">2026-12-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-10T14:13:54.231Z" title="更新于 2026-12-10 22:13:54">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Tech%E5%89%8D%E6%B2%BF/">Tech前沿</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="背景：本地AI的-最后一公里">背景：本地AI的&quot;最后一公里&quot;</h2>
+<p>过去两年，大模型的主战场在云端——几百 GB HBM 的服务器机柜、按 token 计费的 API、动辄数十毫秒的首字延迟。但当 AI Agent 开始长时间跑循环、当开发者需要隐私敏感的本地编程助手、当消费级显卡用户想跑 350 亿参数的 MoE 模型时，云方案暴露出成本、隐私与延迟三重瓶颈。</p>
+<p>GitHub 上的 <strong>Strata</strong>（Niko1221/Strata）正是冲着这个痛点来的。这个项目 2026 年 9 月 24 日才创建，不到三个月便收获 <strong>59,494 颗星</strong>、6,870 次 fork；12 月 8 日的 GitHub Trending 统计中，它单日暴涨 <strong>+2,852 星</strong>，登顶 AI 基础设施类目第一。它的口号极其直白：</p>
+<blockquote>
+<p>Big AI models on any consumer hardware — one-click install for Windows / Linux / Mac.</p>
+</blockquote>
+<p>MIT 协议、C++ 编写、免费、无需账号。一个独立开发者维护的引擎，凭什么接住云端巨头的流量？</p>
+<h2 id="核心特性：一键安装-全硬件覆盖">核心特性：一键安装 + 全硬件覆盖</h2>
+<p><strong>1. 三个系统的单一安装包。</strong> Windows 的 <code>Strata-0.2.29-windows-x64-setup.exe</code>、Linux 的 AppImage、macOS 的 dmg——桌面应用首次启动自动按显卡下载对应引擎。终端用户则一行命令搞定：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Windows PowerShell</span></span><br><span class="line"><span class="built_in">irm</span> <span class="literal">-TimeoutSec</span> <span class="number">120</span> https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Linux / Mac</span></span><br><span class="line">curl -fsSL https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh &amp;&amp; sh install.sh</span><br><span class="line">strata launch</span><br></pre></td></tr></table></figure>
+<p>装完跑 <code>strata launch</code>，按提示选模型即可开聊。</p>
+<p><strong>2. 四家芯片通吃。</strong> 这是 Strata 最反直觉的设计——同一个 C++ 引擎为每家硬件单独编译：NVIDIA RTX 20/30/40/50 全系（CUDA）、AMD Radeon RX 全系（HIP/ROCm，旧卡走 Vulkan 兜底）、Intel Arc（Linux）、Apple Silicon M1 及更新（Metal），甚至覆盖 AMD Strix Halo 一体机与 NVIDIA DGX Spark。双卡用户还可开启 split serving：一张卡读提示词（prefill），一张卡生成答案（decode）。</p>
+<p><strong>3. 按显存分档的模型包。</strong> 以 12 月大热的 Qwen4-35B-A3B 为例，官方在 Hugging Face 提供三档打包：Compact 11.49 GB（12 GiB 显卡）、Balanced 22.64 GB（24 GiB 卡）、Ultra 28.08 GB（32 GiB 卡）。最低 6 GiB 显存的显卡或 16 GiB 内存的 Mac 也能起步——“显存越大越快，但不再是入场券”。</p>
+<p><strong>4. 接入现有工具链。</strong> <code>strata connect</code> 会给出 Claude Code、Codex CLI、OpenCode、Hermes Agent、OpenClaw 等主流编程工具的接入说明——本地引擎通过 OpenAI/Anthropic 兼容 API 直接成为这些 Agent 的&quot;本地大脑&quot;。</p>
+<h2 id="技术分析：厨房理论-猜了再查">技术分析：厨房理论 + 猜了再查</h2>
+<p>Strata 的官方文档 HOW_IT_WORKS 用一个厨房比喻解释核心设计，值得细读。</p>
+<p><strong>显存/RAM/SSD 三级分层。</strong> Qwen3.8-Flash-Next 有 24,576 个专家（experts），但每写一个词只需调用约 10 个——没人需要把所有专家塞进显卡。Strata 的做法是：GPU 只保留注意力层、路由器和&quot;最常被调用的几千个专家&quot;，且这个专家缓存会<strong>在对话中自适应</strong>——用得越多，缓存越准；RAM 钉住全部专家，未命中 GPU 的专家由 CPU 用 AVX-512/AVX2 内核<strong>就地并行计算</strong>，与 GPU 互不等待；SSD 上放一张 28.8 GB 的 n-gram 查找表，每 token 只读几行。文档还给出一条实用结论：每多 1 GB 显存约多驻留 700 个专家——“大显存比快显卡更重要”。</p>
+<p><strong>MTP 推测解码：猜了再查。</strong> 模型自带的 MTP 草稿层一次最多猜 3 个 token，大模型用一遍 48 层前向全部校验，平均每次产出 2.4–3.2 个 token，整体提速 1.6–1.8 倍。当回复在重复上下文（改代码、引用原文）时，prompt lookup 再额外起草最多 5 个 token，代码编辑场景实测快 6–11%。关键性质：草稿由小层出、大模型定，<strong>输出质量与逐 token 生成完全一致</strong>。</p>
+<p><strong>分块预填充。</strong> 长文档与代码库以 8,192 token 为块读入，实测超 1,000 token/s；下一层专家经 PCIe 流式上卡与当前层注意力计算重叠。首条消息之后会话常驻，追问秒级开始。</p>
+<p>这些设计沉淀在一篇 9 月论文里——《Running a 125-Billion-Parameter Model on a Normal PC》，125B 参数模型跑通普通 PC 的完整测量都在其中。</p>
+<h2 id="影响与展望">影响与展望</h2>
+<p>Strata 的爆火印证了一个判断：<strong>本地推理正在成为 Agent 时代的基座设施</strong>。当 Agent 以小时为单位跑循环，每 token 的成本与延迟被放大千倍；当隐私成为企业采购的硬指标，&quot;装进自己电脑&quot;就从极客爱好变成刚需。</p>
+<p>同类项目也在涌现——Rust 编写的 Magnitude 主张跨 GPU/RAM/SSD 分布、面向 Blackwell 的 basalt 主打企业级峰值性能——但 Strata 的差异化在于&quot;全硬件 + 一键装 + 免费开源&quot;三件事同时做到，这是云端厂商没有动机做的事。</p>
+<p>隐忧同样存在：项目由独立开发者 Niko1221 维护，靠 GitHub Sponsors 与 Buy Me a Coffee 输血，open issues 已达 2,245 个；文档也坦承&quot;一张卡上的结果不代表所有卡都支持&quot;。社区能否接力把多后端维护做成长期工程，将决定它是下一个 llama.cpp，只是一次性的 Trending 烟花。</p>
+<p>可以确定的是，&quot;消费级硬件跑大模型&quot;已从能力演示变成日常工具。而 Strata 用 5.9 万星告诉所有人：用户等的不是更强的云，而是一键装好的本地大脑。</p>
+<hr>
+<p><em>参考：<a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata">Strata GitHub 仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata/blob/main/docs/HOW_IT_WORKS.md">HOW_IT_WORKS 官方文档</a> · <a target="_blank" rel="noopener" href="https://github.com/duanyytop/agents-radar/issues/4660">agents-radar 12-08 趋势报告</a></em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://coderedeng.github.io">Evan Deng</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://coderedeng.github.io/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/">http://coderedeng.github.io/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://coderedeng.github.io" target="_blank">Deng的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI%E5%89%8D%E6%B2%BF/">AI前沿</a><a class="post-meta__tags" href="/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a><a class="post-meta__tags" href="/tags/%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86/">本地推理</a></div><div class="post-share"><div class="social-share" data-image="/img/cover42.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/09/Sophon-Realtime-v2%E5%BC%80%E6%BA%90%EF%BC%9A%E8%BE%B9%E8%AF%B4%E8%BE%B9%E6%83%B3%E7%9A%8429B%E5%85%A8%E5%8F%8C%E5%B7%A5%E8%AF%AD%E9%9F%B3%E6%A8%A1%E5%9E%8B/" title="Sophon-Realtime v2开源：边说边想的29B全双工语音模型，Big Bench Audio超越GPT-Realtime-2"><img class="cover" src="/img/cover42.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Sophon-Realtime v2开源：边说边想的29B全双工语音模型，Big Bench Audio超越GPT-Realtime-2</div></div><div class="info-2"><div class="info-item-1">语音智能体的老难题：等想清楚再开口太慢，抢着开口又说错话 做过语音助手的人都有体会：全双工语音模型面临一个经典的权衡。如果模型把话说完整才开口，用户会觉得&quot;它好慢&quot;；如果用户话音一落就立刻抢答，又经常说出错误的内容——因为推理还没跟上。开源社区对这个问题的标准答案通常是&quot;边听边想、说完再答&quot;，但 Sophon-Realtime v2 给出了一个更激进的架构：把&quot;说话&quot;和&quot;思考&quot;拆成两条并行的流，让模型一边开口说话、一边继续推理，并让每一句话都跟上最新的思考结果。 2026 年 12 月 8 日，Adventists AI 发布了 Sophon-Realtime v2——一个 29B 参数、Apache 2.0 协议的开源全双工语音模型。它在 Big Bench Audio 上取得 97.1 分，不仅碾压自己 v1 的 81.8 分，还超过了 GPT-Realtime-2 High（96.6）和 GPT-Realtime-2.1 High（95.8）。更关键的是，它能在单卡上跑：全精度 80GB，4-b...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/09/26/Hindsight-%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E5%8F%91%E5%B8%83/" title="Hindsight 登顶 GitHub：让 AI 智能体&quot;学会&quot;而非&quot;记住&quot;的记忆系统"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-26</div><div class="info-item-2">Hindsight 登顶 GitHub：让 AI 智能体&quot;学会&quot;而非&quot;记住&quot;的记忆系统</div></div><div class="info-2"><div class="info-item-1">Hindsight 登顶 GitHub：让 AI 智能体&quot;学会&quot;而非&quot;记住&quot;的记忆系统 当编码智能体（coding agent）连续工作数小时、跨越多轮会话时，一个尴尬的现实浮现出来：它每次重启都像是第一次见到这个项目。RAG（检索增强生成）和知识图谱被广泛用于给 Agent 注入上下文，但它们本质上是&quot;回忆历史&quot;——把过去的对话片段捞出来塞进窗口，却无法让智能体真正积累理解。2026 年 9 月，来自 Vectorize 的开源项目 Hindsight 在 GitHub 上迅速登顶 AI 热门榜，累计 Star 突破 3 万，其核心理念可以概括为一句话：好的记忆系统应该让 Agent 学会（learn），而不只是记住（remember）。 一、问题的根源：上下文腐烂与&quot;金鱼记忆&quot; 现代 Agent 工作流有一个隐蔽的杀手——上下文腐烂（context rot）。随着检索调用、工具使用、用户消息和模型响应不断累积，上下文窗口被无关细节填满，真正有价值的信息反而被稀释。Hindsight 将这种现象类比...</div></div></div></a><a class="pagination-related" href="/2026/11/29/n8n%E5%BC%80%E6%BA%90Nod%EF%BC%9A%E6%8B%A5%E6%9C%89%E7%8B%AC%E7%AB%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%A7%81%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93/" title="n8n开源Nod：拥有独立电脑的私人智能体，替你追发票、退订阅"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-29</div><div class="info-item-2">n8n开源Nod：拥有独立电脑的私人智能体，替你追发票、退订阅</div></div><div class="info-2"><div class="info-item-1">从&quot;多人协作&quot;到&quot;一人一管家&quot;：n8n 为什么做 Nod n8n 是当下最火的开源工作流自动化平台之一，它的核心场景一直是&quot;多人协作&quot;——团队共享一个 n8n 实例，跑业务审批、数据同步、客户跟进这类流程。但 n8n 官方最近点出了一个盲区：很多人真正想自动化的，是只属于自己的琐事——退订阅、盯降价、登录供应商后台下载发票、把没有导出按钮的仪表盘数据搬进周报。 11月10日，n8n 旗下负责前沿实验的新团队 n8n Labs 发布了 Nod 的研究预览版：一个独立于 n8n 主产品、运行在你自己电脑上的开源个人智能体（Apache 2.0）。它有自己的&quot;电脑&quot;——一个本地沙箱 Linux 工作区和浏览器——你说目标，它在你的应用和任意网站上干活，直到任务完成。发布三周后，Nod 在 GitHub 上已收获约 5000 颗星，最近一周仍保持 1400+ 星的增速，成为&quot;个人数字管家&quot;赛道最受关注的新玩家。 核心特性：把聊天机器人交回的待办清单做完 与 ChatGPT 类工具最大的区别...</div></div></div></a><a class="pagination-related" href="/2026/10/06/browser-use%E5%BC%80%E6%BA%90/" title="Browser-Use开源：GitHub 11万星浏览器智能体，如何接管你的整个网页"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-06</div><div class="info-item-2">Browser-Use开源：GitHub 11万星浏览器智能体，如何接管你的整个网页</div></div><div class="info-2"><div class="info-item-1">一、当&quot;会用浏览器&quot;成为智能体的第一技能 过去两年，AI 智能体（Agent）的能力边界一直在向上突破：从纯文本对话到代码生成，再到终端操作与多步骤推理。然而几乎所有旗舰模型都忽略了一个最基础、最高频的场景——网页本身。我们每天的工作流里，仍有海量任务发生在浏览器中：登录后台填表、跨站点抓取数据、走一遍完整的下单流程、自动化 QA 测试。这些动作对 LLM 而言曾是&quot;黑盒&quot;，因为它看不到 DOM、点不动按钮、也读不懂页面结构。 Browser-Use 正是为此而生的开源项目。它的口号很直白：“Make websites accessible for AI agents”——让大语言模型像人一样使用浏览器：打开网页、点击按钮、输入文字、填写表单，你只需描述任务，它自己完成。截至 2026 年 10 月，该项目在 GitHub 上已突破 11.7 万 Star（MIT 协议），成为全站 Star 数最高的开源项目之一，并被 Claude Code、Codex、Cursor、OpenClaw 等多个智能体选为默认浏览器工具。 二、它到底能做什么？...</div></div></div></a><a class="pagination-related" href="/2026/08/25/YC%E5%BC%80%E6%BA%90QM%EF%BC%9A%E6%8A%8A%E7%BC%96%E7%A0%81Agent%E5%8F%98%E6%88%90%E5%85%AC%E5%8F%B8%E5%90%8C%E4%BA%8B%E7%9A%84%E5%A4%9A%E7%8E%A9%E5%AE%B6%E5%8D%8F%E4%BD%9C%E6%A1%86%E6%9E%B6/" title="YC开源QM：把编码Agent变成&quot;公司同事&quot;的多玩家协作框架，三周14K星"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-25</div><div class="info-item-2">YC开源QM：把编码Agent变成&quot;公司同事&quot;的多玩家协作框架，三周14K星</div></div><div class="info-2"><div class="info-item-1">背景：个人助理很好，但公司需要的是&quot;同事&quot; Claude Code、Codex、OpenCode 这类编码 Agent 已经证明了一个事实：给足权限和上下文，模型可以独立跑完一个工程任务。但它们的形态几乎都是单人工具——你的终端、你的凭据、你的会话。当一家创业公司想让整个团队都用上 Agent 时，问题立刻涌现：  每个人的 Agent 配置互相隔离，经验无法沉淀； 共享一个 Agent？权限和记忆全搅在一起，谁改坏了都不知道； Slack 里 @一下就能干活的需求，本地 CLI 根本接不住。  7月29日，YC（Y Combinator）开源了 QM——“multiplayer agent harness for work”。三周时间 14,000+ Star、MIT 协议，定位非常明确：不是给个人的助理，而是给公司的同事系统。 核心设计：每个人一个隔离工作区，每个房间一套共享状态 QM 的基本单元是 scope（作用域）——每个人、每个 Slack 频道/项目都有自己的 scope，各自拥有独立的：  记忆（memory）与文件空间 keychain 视图...</div></div></div></a><a class="pagination-related" href="/2026/11/27/HKUDS-CLI-Anything%E5%BC%80%E6%BA%90-%E8%AE%A9%E4%BB%BB%E6%84%8F%E8%BD%AF%E4%BB%B6%E6%88%90%E4%B8%BAAI-Agent%E5%8E%9F%E7%94%9F%E5%B7%A5%E5%85%B7/" title="HKUDS CLI-Anything 开源：让任意软件成为 AI Agent 的原生工具"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">HKUDS CLI-Anything 开源：让任意软件成为 AI Agent 的原生工具</div></div><div class="info-2"><div class="info-item-1">今天的软件，是为人类设计的；明天的用户，大概率不是人。香港大学数据科学实验室（HKUDS）开源的 CLI-Anything，正是围绕这一判断给出的一个工程化回应：用一条命令，把任意有代码库的软件自动翻译成 AI 智能体可调用的结构化 CLI。项目开源仅数月，GitHub 星标已突破 6.5 万，单日增长超过千星，是目前「让软件适配 Agent」方向最热门的开源项目之一。 为什么这件事重要 智能体要操作现实世界的工具，有几条路：截屏猜坐标、RPA 模拟点击、依赖官方 API——三条都很痛。无论是 GIMP、Blender 还是 LibreOffice，它们的 GUI 是为像素级精修设计的，对于需要稳定、可组合、可发现能力的 Agent 来说，都是不可靠的接口。 CLI-Anything 抓住的事实是：对 Agent 而言，最稳定的接口不是 GUI，也不是每家不一样的私有 API，而是结构化 CLI。如果把每个软件都包一层 CLI，智能体就能像调用内置工具一样调用这些软件——既能发现它们的能力，也能以 JSON 输出稳定地接收结果。 全自动 7 阶段流水线 项目的核心资产不是「某一个...</div></div></div></a><a class="pagination-related" href="/2026/10/13/REA%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/" title="REA登顶GitHub：让AI智能体&quot;拆开&quot;任何软件的逆向引擎"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-13</div><div class="info-item-2">REA登顶GitHub：让AI智能体&quot;拆开&quot;任何软件的逆向引擎</div></div><div class="info-2"><div class="info-item-1">REA登顶GitHub：让AI智能体&quot;拆开&quot;任何软件的逆向引擎 过去两周的 GitHub Trending 榜首，被一个名字霸榜——REA（Reverse Engineer Anything，逆向工程任何东西）。这个由开发者 morluto 于 10 月 7 日开源的工具，上线不到一天就冲上热门榜第一，累计 Star 逼近六万。它干的事很直接：把你的编码智能体（Claude Code、Codex、Cursor）接到一套逆向分析引擎上，让 AI 像资深逆向工程师一样，把原生二进制、Electron/JS 应用、.NET 程序集乃至整个网站&quot;拆开&quot;，还原出功能逻辑并给出证据。 这标志着 Agent 工具链的一个微妙转折：过去半年，GitHub 上的爆款几乎全是&quot;如何生成代码&quot;的助手；而 REA 证明了**“如何读懂已有代码”**同样是刚需，且能催生一个全新的 MCP（Model Context Protocol）品类。 一、从&quot;单点封装&quot;到&quot;逆向工具链标准化&quot; 市面上早有把 Ghidr...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar_20260807.jpg" onerror="this.onerror=null;this.src='/img/avatar.png'" alt="avatar"/></div><div class="author-info-name">Evan Deng</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">198</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">220</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">13</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%8C%E6%99%AF%EF%BC%9A%E6%9C%AC%E5%9C%B0AI%E7%9A%84-%E6%9C%80%E5%90%8E%E4%B8%80%E5%85%AC%E9%87%8C"><span class="toc-number">1.</span> <span class="toc-text">背景：本地AI的&quot;最后一公里&quot;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7%EF%BC%9A%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-%E5%85%A8%E7%A1%AC%E4%BB%B6%E8%A6%86%E7%9B%96"><span class="toc-number">2.</span> <span class="toc-text">核心特性：一键安装 + 全硬件覆盖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%EF%BC%9A%E5%8E%A8%E6%88%BF%E7%90%86%E8%AE%BA-%E7%8C%9C%E4%BA%86%E5%86%8D%E6%9F%A5"><span class="toc-number">3.</span> <span class="toc-text">技术分析：厨房理论 + 猜了再查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BD%B1%E5%93%8D%E4%B8%8E%E5%B1%95%E6%9C%9B"><span class="toc-number">4.</span> <span class="toc-text">影响与展望</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/" title="Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型"/></a><div class="content"><a class="title" href="/2026/12/10/Strata%E5%BC%80%E6%BA%90%E7%88%86%E7%81%AB%EF%BC%9A5.9%E4%B8%87%E6%98%9F%E4%B8%80%E9%94%AE%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%8C%E8%AE%A9%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E8%B7%91%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B/" title="Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型">Strata开源爆火：5.9万星一键本地推理引擎，让消费级硬件跑通大模型</a><time datetime="2026-12-10T14:05:00.000Z" title="发表于 2026-12-10 22:05:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/Sophon-Realtime-v2%E5%BC%80%E6%BA%90%EF%BC%9A%E8%BE%B9%E8%AF%B4%E8%BE%B9%E6%83%B3%E7%9A%8429B%E5%85%A8%E5%8F%8C%E5%B7%A5%E8%AF%AD%E9%9F%B3%E6%A8%A1%E5%9E%8B/" title="Sophon-Realtime v2开源：边说边想的29B全双工语音模型，Big Bench Audio超越GPT-Realtime-2"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Sophon-Realtime v2开源：边说边想的29B全双工语音模型，Big Bench Audio超越GPT-Realtime-2"/></a><div class="content"><a class="title" href="/2026/12/09/Sophon-Realtime-v2%E5%BC%80%E6%BA%90%EF%BC%9A%E8%BE%B9%E8%AF%B4%E8%BE%B9%E6%83%B3%E7%9A%8429B%E5%85%A8%E5%8F%8C%E5%B7%A5%E8%AF%AD%E9%9F%B3%E6%A8%A1%E5%9E%8B/" title="Sophon-Realtime v2开源：边说边想的29B全双工语音模型，Big Bench Audio超越GPT-Realtime-2">Sophon-Realtime v2开源：边说边想的29B全双工语音模型，Big Bench Audio超越GPT-Realtime-2</a><time datetime="2026-12-09T14:00:00.000Z" title="发表于 2026-12-09 22:00:00">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/icm-architect%E7%88%86%E7%81%AB%EF%BC%9A%E6%96%87%E4%BB%B6%E5%A4%B9%E7%BB%93%E6%9E%84%E5%8D%B3%E6%99%BA%E8%83%BD%E4%BD%93%E6%9E%B6%E6%9E%84%E7%9A%84%E5%BC%80%E6%BA%90Agent-Skills/" title="icm-architect爆火：用文件夹结构替代多智能体框架的开源Agent-Skills"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="icm-architect爆火：用文件夹结构替代多智能体框架的开源Agent-Skills"/></a><div class="content"><a class="title" href="/2026/12/08/icm-architect%E7%88%86%E7%81%AB%EF%BC%9A%E6%96%87%E4%BB%B6%E5%A4%B9%E7%BB%93%E6%9E%84%E5%8D%B3%E6%99%BA%E8%83%BD%E4%BD%93%E6%9E%B6%E6%9E%84%E7%9A%84%E5%BC%80%E6%BA%90Agent-Skills/" title="icm-architect爆火：用文件夹结构替代多智能体框架的开源Agent-Skills">icm-architect爆火：用文件夹结构替代多智能体框架的开源Agent-Skills</a><time datetime="2026-12-08T14:00:00.000Z" title="发表于 2026-12-08 22:00:00">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Ai2%E5%BC%80%E6%BA%90MolmoWeb-2%E7%BA%AF%E6%88%AA%E5%9B%BE%E9%A9%B1%E5%8A%A8%E8%A7%86%E8%A7%89%E7%BD%91%E9%A1%B5%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%B6%E6%97%8F4B-27B%E5%85%A8%E5%BC%80%E6%BA%90Apache2.0/" title="Ai2开源MolmoWeb 2：纯截图驱动的视觉网页智能体家族，4B到27B全开源"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Ai2开源MolmoWeb 2：纯截图驱动的视觉网页智能体家族，4B到27B全开源"/></a><div class="content"><a class="title" href="/2026/12/07/Ai2%E5%BC%80%E6%BA%90MolmoWeb-2%E7%BA%AF%E6%88%AA%E5%9B%BE%E9%A9%B1%E5%8A%A8%E8%A7%86%E8%A7%89%E7%BD%91%E9%A1%B5%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%B6%E6%97%8F4B-27B%E5%85%A8%E5%BC%80%E6%BA%90Apache2.0/" title="Ai2开源MolmoWeb 2：纯截图驱动的视觉网页智能体家族，4B到27B全开源">Ai2开源MolmoWeb 2：纯截图驱动的视觉网页智能体家族，4B到27B全开源</a><time datetime="2026-12-07T14:00:00.000Z" title="发表于 2026-12-07 22:00:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/06/Qwen4-35B-A3B%E5%BC%80%E6%BA%90-350%E4%BA%BF%E5%8F%82%E6%95%B0%E6%BF%80%E6%B4%BB30%E4%BA%BF%E5%8D%95%E5%8D%A1%E8%B7%91%E9%80%9A%E7%99%BE%E4%B8%87%E4%B8%8A%E4%B8%8B%E6%96%87/" title="Qwen4-35B-A3B开源：350亿参数只激活30亿，单卡跑通百万上下文"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Qwen4-35B-A3B开源：350亿参数只激活30亿，单卡跑通百万上下文"/></a><div class="content"><a class="title" href="/2026/12/06/Qwen4-35B-A3B%E5%BC%80%E6%BA%90-350%E4%BA%BF%E5%8F%82%E6%95%B0%E6%BF%80%E6%B4%BB30%E4%BA%BF%E5%8D%95%E5%8D%A1%E8%B7%91%E9%80%9A%E7%99%BE%E4%B8%87%E4%B8%8A%E4%B8%8B%E6%96%87/" title="Qwen4-35B-A3B开源：350亿参数只激活30亿，单卡跑通百万上下文">Qwen4-35B-A3B开源：350亿参数只激活30亿，单卡跑通百万上下文</a><time datetime="2026-12-06T14:05:00.000Z" title="发表于 2026-12-06 22:05:00">2026-12-06</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Evan Deng</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 6.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.2"></script><script src="/js/main.js?v=5.6.2"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
