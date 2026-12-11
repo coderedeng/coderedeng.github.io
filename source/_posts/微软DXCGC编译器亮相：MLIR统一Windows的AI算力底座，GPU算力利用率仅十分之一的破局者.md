@@ -1,5 +1,5 @@
 ---
-title: 微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10%的破局者
+title: 微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅十分之一的破局者
 cover: /img/cover42.png
 date: 2026-12-11 23:00:00
 categories:
