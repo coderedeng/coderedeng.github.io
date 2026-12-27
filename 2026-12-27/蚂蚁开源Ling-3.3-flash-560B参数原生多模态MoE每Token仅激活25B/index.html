@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B | Deng的博客</title><meta name="author" content="Evan Deng"><meta name="copyright" content="Evan Deng"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一、背景：Flash 级别的模型，也能打前沿智能体任务2026 年 12 月 26 日，蚂蚁集团 inclusionAI 团队正式开源 Ling-3.3-flash——一个 MIT 协议、560B 总参数、每 Token 仅激活 25B 的原生多模态 MoE 模型，支持 1M Token 上下文，可同时处理文本、图像与视频。权重已上线 Hugging Face 与 ModelScope，FP8 权">
+<meta property="og:type" content="article">
+<meta property="og:title" content="蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B">
+<meta property="og:url" content="http://coderedeng.github.io/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/index.html">
+<meta property="og:site_name" content="Deng的博客">
+<meta property="og:description" content="一、背景：Flash 级别的模型，也能打前沿智能体任务2026 年 12 月 26 日，蚂蚁集团 inclusionAI 团队正式开源 Ling-3.3-flash——一个 MIT 协议、560B 总参数、每 Token 仅激活 25B 的原生多模态 MoE 模型，支持 1M Token 上下文，可同时处理文本、图像与视频。权重已上线 Hugging Face 与 ModelScope，FP8 权">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://coderedeng.github.io/img/cover42.png">
+<meta property="article:published_time" content="2026-12-27T14:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T14:00:55.017Z">
+<meta property="article:author" content="Evan Deng">
+<meta property="article:tag" content="AI前沿">
+<meta property="article:tag" content="开源模型">
+<meta property="article:tag" content="Ling-3.3-flash">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://coderedeng.github.io/img/cover42.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B",
+  "url": "http://coderedeng.github.io/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/",
+  "image": "http://coderedeng.github.io/img/cover42.png",
+  "datePublished": "2026-12-27T14:00:00.000Z",
+  "dateModified": "2026-12-27T14:00:55.017Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Evan Deng",
+      "url": "http://coderedeng.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="http://coderedeng.github.io/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Deng的博客" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar_20260807.jpg" onerror="this.onerror=null;this.src='/img/avatar.png'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">215</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">233</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">13</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-th"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/cover42.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Deng的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-th"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T14:00:00.000Z" title="发表于 2026-12-27 22:00:00">2026-12-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T14:00:55.017Z" title="更新于 2026-12-27 22:00:55">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Tech%E5%89%8D%E6%B2%BF/">Tech前沿</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="一、背景：Flash-级别的模型，也能打前沿智能体任务"><a href="#一、背景：Flash-级别的模型，也能打前沿智能体任务" class="headerlink" title="一、背景：Flash 级别的模型，也能打前沿智能体任务"></a>一、背景：Flash 级别的模型，也能打前沿智能体任务</h2><p>2026 年 12 月 26 日，蚂蚁集团 inclusionAI 团队正式开源 <strong>Ling-3.3-flash</strong>——一个 MIT 协议、560B 总参数、每 Token 仅激活 25B 的原生多模态 MoE 模型，支持 1M Token 上下文，可同时处理文本、图像与视频。权重已上线 Hugging Face 与 ModelScope，FP8 权重约 567GB。</p>
+<p>这是”快模型”赛道里一次少见的越级挑战：在 Artificial Analysis 智能指数（v5.1.1）上，Ling-3.3-flash 拿下 <strong>41 分</strong>，比上一代 Ling-3.2-flash 的 30 分高出 11 分，<strong>在所有开放权重 Flash 级模型中排名第一</strong>，在全部开放权重模型中位列第二。更关键的是，它的提升不是靠把模型做大——参数量与 3.2 代完全相同——而是靠架构与推理效率的重做。</p>
+<h2 id="二、核心特性：同样的规模，翻倍的智能"><a href="#二、核心特性：同样的规模，翻倍的智能" class="headerlink" title="二、核心特性：同样的规模，翻倍的智能"></a>二、核心特性：同样的规模，翻倍的智能</h2><p>官方公布的基准对比相当激进：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Ling-3.2-flash</th>
+<th>Ling-3.3-flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AA 智能指数 v5.1.1</td>
+<td>30</td>
+<td><strong>41</strong></td>
+</tr>
+<tr>
+<td>FrontierCode-AA 2.0（代码修改）</td>
+<td>17.4%</td>
+<td><strong>23.9%</strong></td>
+</tr>
+<tr>
+<td>Terminal-Bench-Science 0.1</td>
+<td>19.1%</td>
+<td><strong>39.0%</strong></td>
+</tr>
+<tr>
+<td>HLE Diamond（复杂问题求解）</td>
+<td>18.5</td>
+<td><strong>37.1</strong></td>
+</tr>
+<tr>
+<td>GDP.pdf（文档理解）</td>
+<td>24.8%</td>
+<td><strong>38.0%</strong></td>
+</tr>
+<tr>
+<td>AA-Omniscience 幻觉率（越低越好）</td>
+<td>34.7%</td>
+<td><strong>20.8%</strong></td>
+</tr>
+</tbody></table>
+<p>科学任务基准直接翻倍，幻觉率下降四成。同时，API 定价极低：每百万输入 Token 2.2 元、输出 8.8 元，缓存输入低至 0.22 元——约为未缓存价格的 1&#x2F;10。</p>
+<h2 id="三、技术分析：混合线性-MoE-与推测解码"><a href="#三、技术分析：混合线性-MoE-与推测解码" class="headerlink" title="三、技术分析：混合线性 MoE 与推测解码"></a>三、技术分析：混合线性 MoE 与推测解码</h2><h3 id="3-1-架构：72-层混合线性注意力"><a href="#3-1-架构：72-层混合线性注意力" class="headerlink" title="3.1 架构：72 层混合线性注意力"></a>3.1 架构：72 层混合线性注意力</h3><p>Ling-3.3-flash 采用<strong>混合线性 MoE</strong>（Hybrid-linear MoE）设计：</p>
+<ul>
+<li><strong>72 层</strong>主干网络，其中 <strong>63 层 KDA（Kimi Delta Attention 类线性注意力）+ 9 层 CSA</strong> 交替混合；</li>
+<li><strong>512 个路由专家 + 1 个共享专家</strong>，每 Token 仅激活 8 个路由专家（约 25B 激活参数）；</li>
+<li><strong>1M Token 上下文</strong>在文本、图像、视频之间共享，属于真正的原生多模态而非后接视觉编码器。</li>
+</ul>
+<p>线性注意力承担绝大多数层的注意力计算，只留少量全注意力层保精度，这是它能在同等规模下压低推理成本、又维持长上下文能力的关键。视觉侧则用<strong>视觉 Token 压缩</strong>：输入含 32 张图时，平均首 Token 延迟（TTFT）从 25.11 秒降到 12.34 秒，减少 50.9%。</p>
+<h3 id="3-2-推理效率：DSpark-推测解码"><a href="#3-2-推理效率：DSpark-推测解码" class="headerlink" title="3.2 推理效率：DSpark 推测解码"></a>3.2 推理效率：DSpark 推测解码</h3><p>吞吐是这次发布的另一个卖点。官方数据显示，在 8×H20-3E GPU、DSpark 推测解码的同一硬件与延迟约束下：</p>
+<ul>
+<li>128K–256K 输入的代码生成场景，最大请求吞吐达到 Ling-3.2-flash 的 <strong>2.75 倍</strong>；</li>
+<li>20K–128K 区间吞吐提升 **51.9%–63.6%**；</li>
+<li>配合官方发布的 <code>Ling-3.3-flash-dspark</code> 草稿模型，单机可跑出 <strong>250+ tokens&#x2F;s</strong>。</li>
+</ul>
+<p>换句话说，这不是”开源一个大家跑不动的巨无霸”，而是把部署经济性也算进了模型设计：官方给出 SGLang 与 vLLM 的部署配方，覆盖 8×H200&#x2F;B200 或 4×GB300 节点，随包还附带终端编程智能体 Ling-Harness。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># vLLM 部署示例（官方配方，8×H200）</span></span><br><span class="line">vllm serve inclusionAI/Ling-3.3-flash \</span><br><span class="line">  --tensor-parallel-size 8 \</span><br><span class="line">  --max-model-len 1000000 \</span><br><span class="line">  --speculative-config <span class="string">&#x27;&#123;&quot;model&quot;: &quot;inclusionAI/Ling-3.3-flash-dspark&quot;, &quot;num_speculative_tokens&quot;: 3&#125;&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="四、影响与展望"><a href="#四、影响与展望" class="headerlink" title="四、影响与展望"></a>四、影响与展望</h2><p>Ling-3.3-flash 的意义在于三点：</p>
+<p><strong>其一，”同规模升级”路线被验证。</strong> 2026 年下半年国产大模型普遍走”堆参数”路线（腾讯 Hy4.1-flash 220B、阶跃 Step-5 等），而 Ling-3.3-flash 证明在参数量不变的前提下，仅靠混合线性注意力 + 专家路由 + 推测解码，就能在智能体基准上拿到大跨度提升。对推理预算敏感的企业，这条路线的性价比更高。</p>
+<p><strong>其二，MIT 协议 + 1M 上下文 + 原生视频输入</strong>，让它在开放权重阵营里同时满足了”随便商用””长文档&#x2F;长视频””真多模态”三个此前需要取舍的需求。567GB 的 FP8 权重虽然仍然庞大，但 vLLM&#x2F;SGLang 生态的成熟让 8 卡机部署成为现实。</p>
+<p><strong>其三，幻觉率的下降值得注意。</strong> AA-Omniscience 从 34.7% 降到 20.8%，说明团队在”知识密度”上做了功课——这对 RAG 与智能体长链路执行场景尤为重要。</p>
+<p>当然也要冷静看待：多数基准为厂商自报，且托管 API 尚未公布正式排期（仅给出人民币定价）。接下来值得盯的是第三方复测成绩，以及 1M 上下文在多视频输入下的实际表现。</p>
+<p>对关注开源模型演进的人来说，Ling-3.3-flash 是 2026 年收官阶段最值得上手测试的权重之一——尤其是它的 dspark 草稿模型配套，代表了”发布模型连推理加速器一起发”的新范式。</p>
+<hr>
+<p><em>参考：Ant Group 官方公告（Business Wire, 2026-12-26）、Hugging Face 模型卡 <code>inclusionAI/Ling-3.3-flash</code>、kaka770 晨报、arabhardware&#x2F;hermes-ai.net 报道。</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://coderedeng.github.io">Evan Deng</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://coderedeng.github.io/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/">http://coderedeng.github.io/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://coderedeng.github.io" target="_blank">Deng的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI%E5%89%8D%E6%B2%BF/">AI前沿</a><a class="post-meta__tags" href="/tags/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/">开源模型</a><a class="post-meta__tags" href="/tags/Ling-3-3-flash/">Ling-3.3-flash</a></div><div class="post-share"><div class="social-share" data-image="/img/cover42.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026-12-26/Anthropic%E5%8F%91%E5%B8%83Golden-Library-7700%E4%B8%87%E8%A1%8CLean%E4%BB%A3%E7%A0%81%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%87%8F%E5%AD%90%E6%8B%93%E6%89%91/" title="Anthropic发布Golden Library：7700万行Lean代码，把量子拓扑装进证明检查器"><img class="cover" src="/img/cover42.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Anthropic发布Golden Library：7700万行Lean代码，把量子拓扑装进证明检查器</div></div><div class="info-2"><div class="info-item-1">背景：AI数学进入”基础设施”时代2026 年，AI 形式化数学接连爆出大新闻：9 月，Anthropic 宣布 Claude 完成了费马大定理（FLT）的经典证明形式化；三个月后，Anthropic 数学家 Levent Alpöge 用 Lean 给出了黎曼猜想（RH）的证明——后者被广泛认为是数学界最难攻克的问题之一。但 Anthropic 科学团队在 12 月 23 日发布的一项新研究指出了更深层的问题：证明可以被机器检查，但”定义”呢？ 由量子拓扑学教授 David Jordan 与 Anthropic 工程师合作打造的 Golden Library（黄金库） 给出了答案：一个覆盖量子拓扑领域的、经过严格审计的共享形式化数学库。它包含：  421 座尖峰（pinnacles）：385 个地标定理 + 36 个著名猜想的形式化陈述 1,819 个支撑定理与 58 个相关猜想 24,957 个定义，编码在 356,248 个 Lean 文件中 约 7,700 万行 Lean 代码  这是迄今为止规模最大的单一数学领域形式化工程，覆盖了量子拓扑中最核心、最活跃的部分——包括配...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026-12-05/MiniMax-M4%E5%8F%91%E5%B8%83-2.74%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BC%80%E6%BA%90MoE%E7%94%A8SSD%E7%BC%93%E5%AD%98KV%E8%B7%91%E8%B5%A2GB300/" title="MiniMax M4发布：2.74万亿参数开源MoE，用SSD缓存KV在华为芯片上跑赢GB300"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-05</div><div class="info-item-2">MiniMax M4发布：2.74万亿参数开源MoE，用SSD缓存KV在华为芯片上跑赢GB300</div></div><div class="info-2"><div class="info-item-1">MiniMax M4发布：2.74万亿参数开源MoE，用SSD缓存KV在华为芯片上跑赢GB300背景：算力受限下的规模化之路2026年12月4日，上海稀宇科技（MiniMax）正式发布了MiniMax M4——一个总参数达2.74万亿（2.74T）的开源权重多模态混合专家（MoE）模型，每token激活参数为660亿（66B），支持100万token上下文窗口。这是MiniMax迄今训练的最大模型，也是首个在国产芯片上实现大规模推理部署的前沿开源模型。 与以往追求”堆算力”不同，M4的核心叙事是：在算力受限的条件下，如何继续扩展模型智能。团队通过深度模型-系统协同设计，将训练和推理工作负载推向硬件功耗墙，同时在更广泛的加速器上扩展可用算力容量。 核心特性：三大技术创新1. MSA2（MiniMax Sparse Attention 2）：稀疏注意力新范式M4的全部68个注意力层采用了全新的MSA2稀疏注意力机制。相比前代MSA，MSA2引入了四项架构改进：  共享KV多查询注意力（MQA）：128个查询头共享单个键值头，每token KV缓存占用减少4倍 细粒度块稀疏注意力：采用...</div></div></div></a><a class="pagination-related" href="/2026-09-17/%E4%B8%8A%E6%B5%B7AI%20Lab%E5%BC%80%E6%BA%90Atria-Dawn-Preview/" title="上海AI Lab开源Atria-Dawn-Preview：把744B MoE训练成&quot;科研民工&quot;的长时程智能体"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-17</div><div class="info-item-2">上海AI Lab开源Atria-Dawn-Preview：把744B MoE训练成&quot;科研民工&quot;的长时程智能体</div></div><div class="info-2"><div class="info-item-1">一、一个”闷声不响”的开源发布2026年9月11日，上海人工智能实验室（Shanghai AI Laboratory，InternLM团队）在 Hugging Face 上悄悄挂出了 Atria-Dawn-Preview 的权重与 OpenAI 兼容 API，MIT 协议，可商用、可自托管。没有发布会、没有通稿、没有定价页——三天后才补出 arXiv 技术报告，24 小时内就有第三方 LLM gateway 提交了集成 PR。 这种”先上权重后写故事”的发布方式本身就很当下：开源社区早已习惯顶级实验室用代码和 benchmark 说话，而不是靠营销。对读者而言，真正值得关注的不是它低调的登场，而是它的定位——一个为”长时程科研智能体”（long-horizon research agent）而生的模型。 二、站在 GLM-5.2 的肩膀上Atria-Dawn 并非从零训练。它的底座是智谱在 6 月发布的 GLM-5.2：一颗 744B 参数的 MoE（混合专家）模型，激活参数规模适中，原生支持 256K 上下文。上海 AI Lab 在这块基座上做了两件事：  后训练（post-t...</div></div></div></a><a class="pagination-related" href="/2026-12-18/Mistral-5%E5%BC%80%E6%BA%90%E5%8F%8C%E5%AD%90%E6%98%9FNemoChonk%E5%8F%91%E5%B8%83-950%E4%BA%BF%E5%8F%82%E6%95%B0%E5%8D%95%E5%8D%A1H100%E8%B7%91%E9%80%9A%E7%99%BE%E4%B8%87%E4%B8%8A%E4%B8%8B%E6%96%87/" title="Mistral 5开源双子星NemoChonk发布：950亿参数单卡H100跑通百万上下文"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-18</div><div class="info-item-2">Mistral 5开源双子星NemoChonk发布：950亿参数单卡H100跑通百万上下文</div></div><div class="info-2"><div class="info-item-1">2026年12月17日，Mistral AI 用一种极具”极客浪漫”的方式发布了新模型：没有发布会，没有在官方社媒发预告文，而是直接在 X 上贴出两条 BitTorrent 磁力链接。一个多小时后，Hugging Face 仓库上线，权重无需申请门槛、直接可下载。这两个模型就是 Mistral 5 家族的首批预览版——Mistral 5 Nano 与 Mistral 5 Flash，官方给它们起了个昵称叫 **”NemoChonks”**（Nemotron + Chonk 的混合词，Chonk 是欧美社区对”壮实模型”的戏称）。 这是 Mistral 首次与 NVIDIA 从零开始联合预训练模型：两款模型通过 Nemotron Coalition 在 NVIDIA DSX AI Factory Platform 上完成预训练，Mistral 团队与 Nemotron 团队共享预训练成果，后训练（post-training）则由 Mistral 独立完成。距离 10 月底的 Mistral Large 4 开源仅过去十周，Mistral 的开源节奏之快，正在重塑”欧洲 AI 实验室...</div></div></div></a><a class="pagination-related" href="/2026-11-07/Meta%E5%8F%91%E5%B8%83Llama-5-600B%E5%BC%80%E6%BA%90%E5%A4%9A%E6%A8%A1%E6%80%81%E6%97%97%E8%88%B0/" title="Meta发布Llama 5：600B参数开源多模态旗舰，OpenAI的&quot;闭源护城河&quot;开始崩塌"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-07</div><div class="info-item-2">Meta发布Llama 5：600B参数开源多模态旗舰，OpenAI的&quot;闭源护城河&quot;开始崩塌</div></div><div class="info-2"><div class="info-item-1">一、”Avocado”终于破壳：Llama 5的里程碑意义2026年11月，Meta在年度AI峰会上正式发布了Llama 5——这是该公司迄今为止最雄心勃勃的开源模型发布。代号”Avocado”（牛油果）的Llama 5 flagship版本拥有超过6000亿参数，并引入了Meta称之为”递归自改进“（Recursive Self-Improvement, RSI）的新能力。 这不仅仅是一个更大的模型。Llama 5的发布标志着开源大模型生态正在从”追赶者”转变为”定义者”——当GPT-6、Claude Opus 5.5还在闭源阵营里卷参数时，Meta用开源权重+开放生态的策略，正在重新定义AI时代的竞争规则。 二、Llama 5的核心突破：不只是参数规模的堆砌1. 600B参数 + MoE架构：效率与能力的平衡Llama 5采用稀疏混合专家（MoE）架构，总参数量达6000亿，但通过智能路由机制，每次推理仅激活约300-400亿参数。这种设计使得Llama 5在保持顶级性能的同时，推理成本远低于同等规模的稠密模型。 参考同类模型的数据：    模型 总参数 激活参数 架构   ...</div></div></div></a><a class="pagination-related" href="/2026-11-30/%E4%B8%AD%E5%9B%BD%E7%94%B5%E4%BF%A1%E5%BC%80%E6%BA%90Xing4.1-Preview-8192%E5%BC%A0%E6%98%87%E8%85%BE%E5%8D%A1%E8%AE%AD%E5%87%BA285B%E5%A4%A7%E6%A8%A1%E5%9E%8B/" title="中国电信开源 Xing4.1-Preview：8192 张昇腾卡训出 285B 大模型，32 页训练手册全公开"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-30</div><div class="info-item-2">中国电信开源 Xing4.1-Preview：8192 张昇腾卡训出 285B 大模型，32 页训练手册全公开</div></div><div class="info-2"><div class="info-item-1">继今年 9 月开源端侧模型 Xing4.0-29B-A4B 之后，中国电信把星辰大模型的下一张牌也摊开了：千亿级主力开源模型 Xing4.1-Preview。权重早在 11 月 23 日就上架了 Hugging Face，而 11 月 28 日的集中披露才是真正的大招——一份 32 页的技术报告，把架构选型、八千卡集群训练方案到 Agent 后训练的完整方法一次性公开。 背景：一次”国芯训国模”的规模跃迁Xing4.1-Preview 的定位很明确：代码编程与长程复杂 Agent 任务。核心规格如下：  MoE 架构：总参数 2850 亿，单 token 激活 170 亿 原生 1M token 上下文 训练硬件：8192 张昇腾 910C + MindSpore 框架 + 自研 HyperParallel 训练系统  最后一行是这份发布里最硬的数字。在公开的 285B 级 MoE 训练案例中，绝大多数技术报告默认写在英伟达硬件与 CUDA 生态上，而 Xing4.1-Preview 的报告里这两样都不存在——从芯片到框架到训练系统，全程无英伟达、无 CUDA。团队在直播中披露：...</div></div></div></a><a class="pagination-related" href="/2026-12-24/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E5%BC%80%E6%BA%90Hy4.1-flash%EF%BC%9A120%E4%BA%BF%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0%E6%8B%BF%E4%B8%8BOSWorld-74.9%E5%88%86%EF%BC%8C%E8%BD%BB%E9%87%8F%E6%A8%A1%E5%9E%8B%E6%AD%A3%E5%BC%8F%E6%8E%A5%E7%AE%A1%E7%94%B5%E8%84%91%E6%93%8D%E4%BD%9C/" title="腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-24</div><div class="info-item-2">腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作</div></div><div class="info-2"><div class="info-item-1">腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作背景：flash 档位模型开始”操作电脑”了11 月 16 日腾讯混元发布 Hy4 flash 时，它的定位很明确：Hy4 家族的性价比档位，日常办公任务的小钢炮。一个月后的 12 月 24 日，腾讯直接交出升级版 Hy4.1 flash，并且同步开放权重——BF16 完整版（约 440.5 GB）和 INT4 量化版（约 215.4 GB）同时上架 Hugging Face、ModelScope、AtomGit 与 GitHub。 这次升级最抢眼的数字是 **OSWorld 2.1 任务成功率 74.9%**，比 Hy4 flash 提高 6.8 个百分点。OSWorld 是衡量”AI 通过屏幕操作真实电脑”的权威基准——模型要看着截图、移动鼠标、敲键盘、填表单、整理文件。一个每 token 只激活约 120 亿参数的轻量模型在这个榜单上逼近旗舰水平，意味着”电脑操作智能体”不再是超大参数量的专属能力。 腾讯给出的整体数据：推理速度比 Hy4 flash 快 25%，总 ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar_20260807.jpg" onerror="this.onerror=null;this.src='/img/avatar.png'" alt="avatar"/></div><div class="author-info-name">Evan Deng</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">215</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">233</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">13</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%83%8C%E6%99%AF%EF%BC%9AFlash-%E7%BA%A7%E5%88%AB%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%8C%E4%B9%9F%E8%83%BD%E6%89%93%E5%89%8D%E6%B2%BF%E6%99%BA%E8%83%BD%E4%BD%93%E4%BB%BB%E5%8A%A1"><span class="toc-number">1.</span> <span class="toc-text">一、背景：Flash 级别的模型，也能打前沿智能体任务</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7%EF%BC%9A%E5%90%8C%E6%A0%B7%E7%9A%84%E8%A7%84%E6%A8%A1%EF%BC%8C%E7%BF%BB%E5%80%8D%E7%9A%84%E6%99%BA%E8%83%BD"><span class="toc-number">2.</span> <span class="toc-text">二、核心特性：同样的规模，翻倍的智能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%EF%BC%9A%E6%B7%B7%E5%90%88%E7%BA%BF%E6%80%A7-MoE-%E4%B8%8E%E6%8E%A8%E6%B5%8B%E8%A7%A3%E7%A0%81"><span class="toc-number">3.</span> <span class="toc-text">三、技术分析：混合线性 MoE 与推测解码</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E6%9E%B6%E6%9E%84%EF%BC%9A72-%E5%B1%82%E6%B7%B7%E5%90%88%E7%BA%BF%E6%80%A7%E6%B3%A8%E6%84%8F%E5%8A%9B"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 架构：72 层混合线性注意力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E6%8E%A8%E7%90%86%E6%95%88%E7%8E%87%EF%BC%9ADSpark-%E6%8E%A8%E6%B5%8B%E8%A7%A3%E7%A0%81"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 推理效率：DSpark 推测解码</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%BD%B1%E5%93%8D%E4%B8%8E%E5%B1%95%E6%9C%9B"><span class="toc-number">4.</span> <span class="toc-text">四、影响与展望</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/" title="蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B"/></a><div class="content"><a class="title" href="/2026-12-27/%E8%9A%82%E8%9A%81%E5%BC%80%E6%BA%90Ling-3.3-flash-560B%E5%8F%82%E6%95%B0%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%AF%8FToken%E4%BB%85%E6%BF%80%E6%B4%BB25B/" title="蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B">蚂蚁开源Ling-3.3-flash：560B参数原生多模态MoE，每Token仅激活25B</a><time datetime="2026-12-27T14:00:00.000Z" title="发表于 2026-12-27 22:00:00">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-26/Anthropic%E5%8F%91%E5%B8%83Golden-Library-7700%E4%B8%87%E8%A1%8CLean%E4%BB%A3%E7%A0%81%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%87%8F%E5%AD%90%E6%8B%93%E6%89%91/" title="Anthropic发布Golden Library：7700万行Lean代码，把量子拓扑装进证明检查器"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Anthropic发布Golden Library：7700万行Lean代码，把量子拓扑装进证明检查器"/></a><div class="content"><a class="title" href="/2026-12-26/Anthropic%E5%8F%91%E5%B8%83Golden-Library-7700%E4%B8%87%E8%A1%8CLean%E4%BB%A3%E7%A0%81%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%87%8F%E5%AD%90%E6%8B%93%E6%89%91/" title="Anthropic发布Golden Library：7700万行Lean代码，把量子拓扑装进证明检查器">Anthropic发布Golden Library：7700万行Lean代码，把量子拓扑装进证明检查器</a><time datetime="2026-12-26T14:00:00.000Z" title="发表于 2026-12-26 22:00:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-25/OpenAI-Voyager%E8%AE%A1%E5%88%92%E4%B8%8EGPT-Ada%E5%8F%91%E5%B8%83-%E4%BB%8E%E8%AE%BE%E8%AE%A1CPU%E5%88%B0%E9%87%8D%E5%86%99GPU%E5%86%85%E6%A0%B8%E7%9A%84%E5%89%8D%E6%B2%BF%E6%A8%A1%E5%9E%8B%E8%AE%A1%E5%88%92/" title="OpenAI Voyager计划与GPT-Ada发布：从设计CPU到重写GPU内核的前沿模型计划"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="OpenAI Voyager计划与GPT-Ada发布：从设计CPU到重写GPU内核的前沿模型计划"/></a><div class="content"><a class="title" href="/2026-12-25/OpenAI-Voyager%E8%AE%A1%E5%88%92%E4%B8%8EGPT-Ada%E5%8F%91%E5%B8%83-%E4%BB%8E%E8%AE%BE%E8%AE%A1CPU%E5%88%B0%E9%87%8D%E5%86%99GPU%E5%86%85%E6%A0%B8%E7%9A%84%E5%89%8D%E6%B2%BF%E6%A8%A1%E5%9E%8B%E8%AE%A1%E5%88%92/" title="OpenAI Voyager计划与GPT-Ada发布：从设计CPU到重写GPU内核的前沿模型计划">OpenAI Voyager计划与GPT-Ada发布：从设计CPU到重写GPU内核的前沿模型计划</a><time datetime="2026-12-25T14:00:00.000Z" title="发表于 2026-12-25 22:00:00">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-24/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E5%BC%80%E6%BA%90Hy4.1-flash%EF%BC%9A120%E4%BA%BF%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0%E6%8B%BF%E4%B8%8BOSWorld-74.9%E5%88%86%EF%BC%8C%E8%BD%BB%E9%87%8F%E6%A8%A1%E5%9E%8B%E6%AD%A3%E5%BC%8F%E6%8E%A5%E7%AE%A1%E7%94%B5%E8%84%91%E6%93%8D%E4%BD%9C/" title="腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作"/></a><div class="content"><a class="title" href="/2026-12-24/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83%E5%BC%80%E6%BA%90Hy4.1-flash%EF%BC%9A120%E4%BA%BF%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0%E6%8B%BF%E4%B8%8BOSWorld-74.9%E5%88%86%EF%BC%8C%E8%BD%BB%E9%87%8F%E6%A8%A1%E5%9E%8B%E6%AD%A3%E5%BC%8F%E6%8E%A5%E7%AE%A1%E7%94%B5%E8%84%91%E6%93%8D%E4%BD%9C/" title="腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作">腾讯混元开源Hy4.1-flash：120亿激活参数拿下OSWorld 74.9分，轻量模型正式接管电脑操作</a><time datetime="2026-12-24T14:00:00.000Z" title="发表于 2026-12-24 22:00:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-23/NVIDIA-NOCA%E7%88%86%E7%81%AB-%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%99%BA%E8%83%BD%E4%BD%93%E9%9A%94%E7%A6%BB%E6%B2%99%E7%AE%B1%E5%B7%A5%E5%85%B7%E4%B8%80%E5%A4%A9%E6%B6%A8%E6%98%9F2500%E7%99%BB%E9%A1%B6GitHub/" title="NVIDIA NOCA爆火：计算机智能体隔离沙箱工具一天涨星2500，登顶GitHub Trending"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NVIDIA NOCA爆火：计算机智能体隔离沙箱工具一天涨星2500，登顶GitHub Trending"/></a><div class="content"><a class="title" href="/2026-12-23/NVIDIA-NOCA%E7%88%86%E7%81%AB-%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%99%BA%E8%83%BD%E4%BD%93%E9%9A%94%E7%A6%BB%E6%B2%99%E7%AE%B1%E5%B7%A5%E5%85%B7%E4%B8%80%E5%A4%A9%E6%B6%A8%E6%98%9F2500%E7%99%BB%E9%A1%B6GitHub/" title="NVIDIA NOCA爆火：计算机智能体隔离沙箱工具一天涨星2500，登顶GitHub Trending">NVIDIA NOCA爆火：计算机智能体隔离沙箱工具一天涨星2500，登顶GitHub Trending</a><time datetime="2026-12-23T14:00:00.000Z" title="发表于 2026-12-23 22:00:00">2026-12-23</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Evan Deng</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 6.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.2"></script><script src="/js/main.js?v=5.6.2"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
