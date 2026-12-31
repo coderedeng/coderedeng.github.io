@@ -6,7 +6,7 @@
   <link href="http://coderedeng.github.io/atom.xml" rel="self"/>
   
   <link href="http://coderedeng.github.io/"/>
-  <updated>2026-12-30T14:00:51.369Z</updated>
+  <updated>2026-12-31T14:00:48.490Z</updated>
   <id>http://coderedeng.github.io/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈</title>
+    <link href="http://coderedeng.github.io/2026-12-31/TSMC%E6%8A%BC%E6%B3%A8310mm%E6%96%B9%E5%BD%A2%E9%9D%A2%E6%9D%BF-CoPoS%E9%9D%A2%E6%9D%BF%E7%BA%A7%E5%B0%81%E8%A3%85%E5%A6%82%E4%BD%95%E7%A0%B4%E8%A7%A3AI%E8%8A%AF%E7%89%87%E4%BA%A7%E8%83%BD%E7%93%B6%E9%A2%88/"/>
+    <id>http://coderedeng.github.io/2026-12-31/TSMC%E6%8A%BC%E6%B3%A8310mm%E6%96%B9%E5%BD%A2%E9%9D%A2%E6%9D%BF-CoPoS%E9%9D%A2%E6%9D%BF%E7%BA%A7%E5%B0%81%E8%A3%85%E5%A6%82%E4%BD%95%E7%A0%B4%E8%A7%A3AI%E8%8A%AF%E7%89%87%E4%BA%A7%E8%83%BD%E7%93%B6%E9%A2%88/</id>
+    <published>2026-12-31T14:00:00.000Z</published>
+    <updated>2026-12-31T14:00:48.490Z</updated>
+    
+    <content type="html"><![CDATA[<h2 id="封装，正在成为AI算力的新瓶颈"><a href="#封装，正在成为AI算力的新瓶颈" class="headerlink" title="封装，正在成为AI算力的新瓶颈"></a>封装，正在成为AI算力的新瓶颈</h2><p>过去一年，AI芯片行业的讨论几乎都围绕算力本身：NVIDIA Vera Rubin NVL72 的 60 Exaflops、AMD Instinct MI400 系列在 MLPerf 推理上对 Vera Rubin 的 29.8% 领先、HBM4 带宽竞赛。但一个不那么性感的问题正在悄悄卡住所有人的脖子——<strong>封装</strong>。</p><p>研究机构 TechInsights 在 12 月 3 日的”2027 先进封装展望”研讨会上给出明确判断：2.5D 先进封装的产能短缺将贯穿整个 2027 年。原因不是晶圆厂扩得不够快，而是<strong>每一颗 AI 芯片吃掉的封装面积，比产能增长得更快</strong>。</p><p>这是一个几何问题，先于容量问题。</p><h2 id="Interposer-的疯狂膨胀：从-2-倍到-5-5-倍光罩"><a href="#Interposer-的疯狂膨胀：从-2-倍到-5-5-倍光罩" class="headerlink" title="Interposer 的疯狂膨胀：从 2 倍到 5.5 倍光罩"></a>Interposer 的疯狂膨胀：从 2 倍到 5.5 倍光罩</h2><p>早期 AI 芯片的硅中介层（interposer）大约只有 2 倍光罩（reticle）面积。而现在：</p><ul><li><strong>NVIDIA Rubin</strong>：interposer 已达约 <strong>3.4 倍</strong>光罩尺寸；</li><li><strong>AMD MI400 系列</strong>：预计高达约 <strong>5.5 倍</strong>光罩尺寸。</li></ul><p>光罩尺寸的上限约为 26×33 mm。超过这条线之后，interposer 必须用多次曝光”拼接”完成——拼缝带来良率损失和更长的制造周期。更糟的是，每一颗新一代封装都在吃掉 300mm 晶圆上更大的比例：</p><blockquote><p><strong>同样的 CoWoS 产能，产出的封装数量在逐代递减。</strong></p></blockquote><p>换句话说，”数 CoWoS 晶圆”已经是错误的产能指标。真正的瓶颈是<strong>每片晶圆能切出多少封装</strong>，而这个数字正在缩水。这就是为什么 TechInsights 认为：即便名义上的 CoWoS 级产能持续扩张，实际交付的加速器数量仍会低于预期。</p><h2 id="出路：把圆形晶圆换成方形面板"><a href="#出路：把圆形晶圆换成方形面板" class="headerlink" title="出路：把圆形晶圆换成方形面板"></a>出路：把圆形晶圆换成方形面板</h2><p>答案是面板级封装（Panel-Level Packaging，PLP）。台积电的版本叫 <strong>CoPoS（Chip-on-Panel-on-Substrate）</strong>——用 310mm×310mm 的方形面板替代圆形 300mm 晶圆作载体。</p><p>方形面板的核心优势很直白：</p><table><thead><tr><th>指标</th><th>300mm 圆形晶圆</th><th>310mm 方形面板</th></tr></thead><tbody><tr><td>可用平面面积</td><td>约 70,686 mm²（含边缘浪费）</td><td>约 96,100 mm²</td></tr><tr><td>大面积封装排布</td><td>边缘弧形浪费严重</td><td>紧密网格化拼贴</td></tr><tr><td>设备资本开支</td><td>基准</td><td>估计低约 10%</td></tr></tbody></table><p>圆形晶圆上，超大 interposer 贴着圆弧边缘摆放会浪费大量边角料；方形面板则允许把巨型封装以紧密网格铺满整个平面。对于 Rubin（3.4x reticle）和 MI400（5.5x reticle）这种”超出晶圆”的封装，这不是优化，是必需。</p><p>设备供应链已经在行动：键合与检测设备厂商正在改造产线，以适应矩形玻璃&#x2F;有机基板在受热下的翘曲控制——这正是从晶圆级转向面板级最硬的工程关卡。</p><h2 id="时间表：诚实但漫长"><a href="#时间表：诚实但漫长" class="headerlink" title="时间表：诚实但漫长"></a>时间表：诚实但漫长</h2><p>TechInsights 给出的路线图相当坦率：</p><ul><li><strong>2027 年</strong>：台积电 310mm×310mm 面板试点试产（pilot line 明年上线）；</li><li><strong>2028 下半年</strong>：初步量产输出；</li><li><strong>2029 年及以后</strong>：全面量产，届时预计升级到 500mm 级更大面板。</li></ul><p>与此同时，台积电并未停止在传统 CoWoS 上加码——岛内既有 CoWoS 工厂继续扩产，以应付 2027 年的眼前订单。CoPoS 是下一代方案，不是急救包。</p><p>三星和 Intel 也在把先进封装当作绕过 TSMC 依赖的突破口，试图在 PLP 时代争取第二供应商的位置。</p><h2 id="影响与展望"><a href="#影响与展望" class="headerlink" title="影响与展望"></a>影响与展望</h2><p>对 AI 行业而言，这场封装变革有三层含义：</p><ol><li><strong>算力交付节奏受制于封装</strong>。Feynman、MI500 这些后续架构的性能上限，短期内取决于面板级封装何时放量，而不只是晶体管本身。</li><li><strong>HBM4 与封装深度耦合</strong>。Rubin 和 MI400 都采用定制 HBM4——8 到 12 个 HBM 堆栈围绕计算 die 排布，封装面积随内存栈数线性膨胀，PLP 的价值会被进一步放大。</li><li><strong>产能指标需要重写</strong>。分析师和云厂商该停止用”CoWoS 月产能”估算 AI 芯片供给，改用”每晶圆&#x2F;每面板封装产出”来衡量——这是未来两年 AI 算力供需分析的关键参数。</li></ol><p>2026 年的 AI 芯片战争拼的是 FLOPS，2027 年的胜负手可能藏在一片 310mm 的方形玻璃基板里。当单颗芯片大到放不下时，”怎么装”就成了”多快”。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h2 id=&quot;封装，正在成为AI算力的新瓶颈&quot;&gt;&lt;a href=&quot;#封装，正在成为AI算力的新瓶颈&quot; class=&quot;headerlink&quot; title=&quot;封装，正在成为AI算力的新瓶颈&quot;&gt;&lt;/a&gt;封装，正在成为AI算力的新瓶颈&lt;/h2&gt;&lt;p&gt;过去一年，AI芯片行业的讨论几乎都围</summary>
+      
+    
+    
+    
+    <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
+    
+    
+    <category term="AI芯片" scheme="http://coderedeng.github.io/tags/AI%E8%8A%AF%E7%89%87/"/>
+    
+    <category term="先进封装" scheme="http://coderedeng.github.io/tags/%E5%85%88%E8%BF%9B%E5%B0%81%E8%A3%85/"/>
+    
+    <category term="台积电" scheme="http://coderedeng.github.io/tags/%E5%8F%B0%E7%A7%AF%E7%94%B5/"/>
+    
+  </entry>
   
   <entry>
     <title>Qwen-Image-3.5发布：百轮编辑不走样的生图编辑一体模型</title>
@@ -555,36 +583,6 @@
     <category term="决策模型" scheme="http://coderedeng.github.io/tags/%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B/"/>
     
     <category term="Cloudflare" scheme="http://coderedeng.github.io/tags/Cloudflare/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅十分之一的破局者</title>
-    <link href="http://coderedeng.github.io/2026-12-11/%E5%BE%AE%E8%BD%AFDXCGC%E7%BC%96%E8%AF%91%E5%99%A8%E4%BA%AE%E7%9B%B8%EF%BC%9AMLIR%E7%BB%9F%E4%B8%80Windows%E7%9A%84AI%E7%AE%97%E5%8A%9B%E5%BA%95%E5%BA%A7%EF%BC%8CGPU%E7%AE%97%E5%8A%9B%E5%88%A9%E7%94%A8%E7%8E%87%E4%BB%85%E5%8D%81%E5%88%86%E4%B9%8B%E4%B8%80%E7%9A%84%E7%A0%B4%E5%B1%80%E8%80%85/"/>
-    <id>http://coderedeng.github.io/2026-12-11/%E5%BE%AE%E8%BD%AFDXCGC%E7%BC%96%E8%AF%91%E5%99%A8%E4%BA%AE%E7%9B%B8%EF%BC%9AMLIR%E7%BB%9F%E4%B8%80Windows%E7%9A%84AI%E7%AE%97%E5%8A%9B%E5%BA%95%E5%BA%A7%EF%BC%8CGPU%E7%AE%97%E5%8A%9B%E5%88%A9%E7%94%A8%E7%8E%87%E4%BB%85%E5%8D%81%E5%88%86%E4%B9%8B%E4%B8%80%E7%9A%84%E7%A0%B4%E5%B1%80%E8%80%85/</id>
-    <published>2026-12-11T15:00:00.000Z</published>
-    <updated>2026-12-24T14:02:41.261Z</updated>
-    
-    <content type="html"><![CDATA[<h1 id="微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10-的破局者"><a href="#微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10-的破局者" class="headerlink" title="微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10%的破局者"></a>微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10%的破局者</h1><h2 id="背景：纸面算力与实际算力的巨大鸿沟"><a href="#背景：纸面算力与实际算力的巨大鸿沟" class="headerlink" title="背景：纸面算力与实际算力的巨大鸿沟"></a>背景：纸面算力与实际算力的巨大鸿沟</h2><p>过去两年，AI 硬件的纸面参数一路狂飙——NVIDIA 的 Blackwell、AMD 的 MI400 系列、高通的 Hexagon NPU，各家发布会上的 “AI TOPS” 数字越来越大。但微软在最近的 DirectX 开发者博客中给出了一个相当扎心的实测数据：**在真实 AI 负载下，GPU 实际达到的吞吐量往往只有理论峰值的 5%~10%**。</p><p>也就是说，一块标称几百 TOPS 的显卡，跑起模型来可能只发挥了零头的性能。</p><p>问题出在哪里？微软工程师的答案是：<strong>内存访问开销</strong>。GPU 的计算单元每秒能做海量运算，但计算过程中需要频繁地在 DRAM 和处理单元之间搬运数据。一个形象的说法是——这就像一座机器轰鸣的超级工厂，却把大部分时间浪费在等原料运进车间的路上。高端 GPU 要发挥满血性能，需要达到”每字节 DRAM 访问支撑数百次运算”的计算&#x2F;访存比，而如果逐层处理神经网络，绝大多数模型在算法层面几乎不可能触及这条线。</p><p>这就是为什么算子融合（operator fusion）成为关键——但融合谈何容易：它不止是合并两个相邻的逐元素操作，还要横跨矩阵乘、卷积、归约、上采样等重量级算子，并且要为每种硬件重新发明轮子。</p><h2 id="核心特性：DXCGC-是什么，做什么"><a href="#核心特性：DXCGC-是什么，做什么" class="headerlink" title="核心特性：DXCGC 是什么，做什么"></a>核心特性：DXCGC 是什么，做什么</h2><p>微软的方案是 <strong>DirectX Compute Graph Compiler（DXCGC）</strong>——一个基于 MLIR（Multi-Level Intermediate Representation）的编译器 + 运行时架构，与 DirectX 平台深度集成，把机器学习负载当作<strong>图计算</strong>来优化和执行。</p><p>其工作流程可以概括为：</p><ol><li><strong>统一硬件无关 IR</strong>：无论模型来自 PyTorch、Windows ML 还是游戏引擎，先归一化为一份硬件无关的中间表示；</li><li><strong>逐级 lower（降级）</strong>：编译器针对目标硬件做图级变换、计算与内存融合、硬件感知 tiling、数据搬运优化和执行调度，逐步把 IR 翻译成 D3D12 可执行的具体代码；</li><li><strong>与硬件厂商共建</strong>：微软正与 <strong>AMD、NVIDIA、Intel、高通</strong>四大芯片巨头合作，为各家硅片定制优化路径，同时保留 DirectX 回退路径兜底——目标是让同一份 ML 负载在 Windows 全家桶（从 Xbox、Surface 到骁龙本）上都能高效运行。</li></ol><p>对开发者而言，最大的价值是<strong>一致性</strong>：不再需要为每家硬件维护单独的推理实现，也不再需要游戏引擎开发者在 D3D12 渲染管线和 AI 推理之间来回切换两套栈。</p><h2 id="落地时间线：从私有预览到开源"><a href="#落地时间线：从私有预览到开源" class="headerlink" title="落地时间线：从私有预览到开源"></a>落地时间线：从私有预览到开源</h2><p>DXCGC 并非纸上谈兵，它的推进节奏相当清晰：</p><table><thead><tr><th>时间</th><th>里程碑</th></tr></thead><tbody><tr><td>2026 年 GDC</td><td>DXCGC 随 DirectX 在机器学习时代的新设计首次公布</td></tr><tr><td>2026 年 9 月起</td><td>面向受管游戏合作伙伴的<strong>私有预览</strong>（联系邮箱 <a href="mailto:&#97;&#x73;&#x6b;&#x64;&#x78;&#99;&#x67;&#99;&#x40;&#x6d;&#x69;&#x63;&#114;&#111;&#x73;&#x6f;&#x66;&#116;&#x2e;&#x63;&#x6f;&#109;">&#97;&#x73;&#x6b;&#x64;&#x78;&#99;&#x67;&#99;&#x40;&#x6d;&#x69;&#x63;&#114;&#111;&#x73;&#x6f;&#x66;&#116;&#x2e;&#x63;&#x6f;&#109;</a> 可申请）</td></tr><tr><td>2026 年 10 月</td><td><strong>Agility SDK</strong> 扩展支持 MLIR 接口，驱动可原生处理 MLIR 计算图；最终代码生成封装为可执行状态对象内的 MLIR Program，支持 JIT 编译、深度融合、避免中间内存搬运，且可与现有 D3D12 代码无缝混编</td></tr><tr><td>2026 年 11 月 Ignite</td><td><strong>Windows ML</strong> 实验版引入 CGC 作为 Runtime API 后端——统一的 Windows 原生推理栈初露锋芒，从游戏 extends 到更广泛的 AI 场景</td></tr><tr><td>2027 年初（目标）</td><td><strong>公开预览 + 完全开源</strong>，附带详细文档与示例</td></tr></tbody></table><p>另一个值得关注的信号：微软此前的 <strong>DirectX 12 线性代数 API</strong> 在 Traverse Research 的 Evolve 基准测试中，已展示出不低于 <strong>9.6 倍</strong>的神经网络推理提速。这说明”让 D3D12 成为 AI 推理的一等公民”这条路，微软已经验证了一半，DXCGC 是补上编译器这另一半。</p><h2 id="技术分析：为什么是-MLIR，为什么是现在"><a href="#技术分析：为什么是-MLIR，为什么是现在" class="headerlink" title="技术分析：为什么是 MLIR，为什么是现在"></a>技术分析：为什么是 MLIR，为什么是现在</h2><p>一个典型的融合场景可以这样理解。假设有这样一段朴素的分层执行：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">// 未融合：每个算子单独读写 DRAM</span><br><span class="line">%conv  = linalg.conv_2d %input, %weight      // 写回 DRAM</span><br><span class="line">%relu  = linalg.relu  %conv                   // 读回 DRAM，再写回</span><br><span class="line">%sum   = linalg.reduce_sum %relu              // 又一次读回 DRAM</span><br></pre></td></tr></table></figure><p>在 DXCGC 的图级优化下，这类片段会被 lower 成单个 kernel，数据留在寄存器&#x2F;共享内存中完成整条链：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">// 融合后：一次访存完成 conv → relu → reduce</span><br><span class="line">%fused = cg.fuse &quot;conv+relu+reduce_sum&quot;</span><br><span class="line">           operands(%input, %weight)</span><br><span class="line">           target(%d3d12_hw_profile)</span><br></pre></td></tr></table></figure><p>MLIR 的多层 IR 设计恰好命中了这个问题的要害：它允许<strong>上层保留端到端的图视野</strong>（决定哪些子图走快路径、哪些触发回退），同时给底层硬件留下 tiling 和指令级控制的空间。微软博客中那句坦率的工程总结值得引用——“如果上层只是把决策往下踢（’反正下层会优化’），结果将难以预测”。跨硬件编译最脆弱的地方不是单个算子的性能，而是<strong>相连算子模式</strong>的处理效率：发现得太晚，就要为每种硬件回溯重做图划分、变换顺序和内存布局。</p><p>而 Windows 生态此刻恰好需要一个统一的 AI 底座：骁龙 X 系列 NPU、AMD&#x2F;Intel&#x2F;NVIDIA 显卡、Xbox GPU，全部经由 D3D12 暴露给应用。DXCGC 若能在 2027 年初如期开源，等于给”本地 AI on Windows”补上了与 CUDA 生态正面竞争的基础设施层。</p><h2 id="影响与展望"><a href="#影响与展望" class="headerlink" title="影响与展望"></a>影响与展望</h2><p><strong>对游戏行业</strong>：CGC 从游戏伙伴的私有预览起步并非偶然。实时渲染管线与神经网络的融合（神经着色、DLSS 类超分、生成式 NPC 行为）正是游戏引擎最 hungry 的 AI 负载。当 DXR 光追显存占用刚被 Agility SDK 1.722 砍掉约 90%，下一刀很可能就砍向 AI 推理的访存开销。</p><p><strong>对硬件厂商</strong>：与微软”partnership 共建 lower 路径”的模式，意味着厂商不再需要各自维护一套孤岛编译器——CUDA 式的护城河在 Windows 端被从 API 层面撬动了一角。</p><p><strong>对开发者</strong>：一份 ML 负载、一份 IR、跨所有 Windows 硅片运行——如果 2027 年开源兑现，本地 AI 应用（尤其是游戏内 AI 与端侧助手）的分发成本将显著下降。</p><p>值得盯住的时间点：<strong>2027 年初的公开预览与开源仓库</strong>。在那之前，想尝鲜的团队可以先通过 <a href="mailto:&#97;&#115;&#x6b;&#x64;&#x78;&#99;&#103;&#x63;&#x40;&#109;&#105;&#x63;&#x72;&#111;&#115;&#111;&#x66;&#x74;&#46;&#99;&#111;&#109;">&#97;&#115;&#x6b;&#x64;&#x78;&#99;&#103;&#x63;&#x40;&#109;&#105;&#x63;&#x72;&#111;&#115;&#111;&#x66;&#x74;&#46;&#99;&#111;&#109;</a> 排进私有预览名单。GPU 算力 90% 的浪费，微软这次选择从编译器这个最底层、也最不被聚光灯照射的地方动刀——方向对了，剩下就是时间问题。</p><hr><p><em>参考资料：Microsoft DirectX 开发者博客《Machine Learning Compilers: Challenges in Hardware》《DXCGC ‘26 and Plans Ahead》、wccftech、搜狐科技</em></p>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;h1 id=&quot;微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10-的破局者&quot;&gt;&lt;a href=&quot;#微软DXCGC编译器亮相：MLIR统一Windows的AI算力底座，GPU算力利用率仅5-10-的破局者&quot; class=&quot;headerl</summary>
-      
-    
-    
-    
-    <category term="Tech前沿" scheme="http://coderedeng.github.io/categories/Tech%E5%89%8D%E6%B2%BF/"/>
-    
-    
-    <category term="AI芯片" scheme="http://coderedeng.github.io/tags/AI%E8%8A%AF%E7%89%87/"/>
-    
-    <category term="DirectX" scheme="http://coderedeng.github.io/tags/DirectX/"/>
-    
-    <category term="MLIR" scheme="http://coderedeng.github.io/tags/MLIR/"/>
-    
-    <category term="微软" scheme="http://coderedeng.github.io/tags/%E5%BE%AE%E8%BD%AF/"/>
     
   </entry>
   
