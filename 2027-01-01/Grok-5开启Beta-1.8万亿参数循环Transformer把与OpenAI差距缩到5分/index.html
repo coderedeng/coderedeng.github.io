@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分 | Deng的博客</title><meta name="author" content="Evan Deng"><meta name="copyright" content="Evan Deng"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分2026年12月31日，SpaceXSI（原xAI）在跨年假期里投下了一枚重磅炸弹：Grok 5 开启Beta。这是他们面向编程、工程与知识工作的新一代前沿模型，也是自 Grok 4.7 发布以来，SpaceXSI 与 Anthropic、OpenAI 之间最大的一次”缩圈”——在 Artificial">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分">
+<meta property="og:url" content="http://coderedeng.github.io/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/index.html">
+<meta property="og:site_name" content="Deng的博客">
+<meta property="og:description" content="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分2026年12月31日，SpaceXSI（原xAI）在跨年假期里投下了一枚重磅炸弹：Grok 5 开启Beta。这是他们面向编程、工程与知识工作的新一代前沿模型，也是自 Grok 4.7 发布以来，SpaceXSI 与 Anthropic、OpenAI 之间最大的一次”缩圈”——在 Artificial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://coderedeng.github.io/img/cover42.png">
+<meta property="article:published_time" content="2027-01-01T14:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T14:01:50.932Z">
+<meta property="article:author" content="Evan Deng">
+<meta property="article:tag" content="AI前沿">
+<meta property="article:tag" content="Grok">
+<meta property="article:tag" content="xAI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://coderedeng.github.io/img/cover42.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分",
+  "url": "http://coderedeng.github.io/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/",
+  "image": "http://coderedeng.github.io/img/cover42.png",
+  "datePublished": "2027-01-01T14:00:00.000Z",
+  "dateModified": "2027-01-01T14:01:50.932Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Evan Deng",
+      "url": "http://coderedeng.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="http://coderedeng.github.io/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Deng的博客" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar_20260807.jpg" onerror="this.onerror=null;this.src='/img/avatar.png'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">220</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">237</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">13</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-th"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/cover42.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Deng的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-th"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-01T14:00:00.000Z" title="发表于 2027-01-01 22:00:00">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-01T14:01:50.932Z" title="更新于 2027-01-01 22:01:50">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Tech%E5%89%8D%E6%B2%BF/">Tech前沿</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="Grok-5开启Beta：1-8万亿参数循环Transformer把与OpenAI差距缩到5分"><a href="#Grok-5开启Beta：1-8万亿参数循环Transformer把与OpenAI差距缩到5分" class="headerlink" title="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分"></a>Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分</h1><p>2026年12月31日，SpaceXSI（原xAI）在跨年假期里投下了一枚重磅炸弹：<strong>Grok 5 开启Beta</strong>。这是他们面向编程、工程与知识工作的新一代前沿模型，也是自 Grok 4.7 发布以来，SpaceXSI 与 Anthropic、OpenAI 之间最大的一次”缩圈”——在 Artificial Analysis 智能指数上，Grok 5 拿到 <strong>60 分</strong>，比 Grok 4.7 高出 25 分，与 GPT-6.3 Astra（61 分）、Gemini 4 Neon（59 分）基本持平，落后 Claude Opus 5.6（65 分）仅 5 分。要知道，Grok 4.7 当时落后 Claude Opus 5.6 约 30 分。</p>
+<h2 id="一、发布背景：假期里的正面迎击"><a href="#一、发布背景：假期里的正面迎击" class="headerlink" title="一、发布背景：假期里的正面迎击"></a>一、发布背景：假期里的正面迎击</h2><p>过去几个月，前沿模型竞争被 Anthropic 与 OpenAI 双双拉开：Claude Opus 5.6 以 65 分稳坐独立指数头名，GPT-6.3 Astra 紧随其后，而 Grok 4.7 停留在中游。SpaceXSI 选择用跨年发布回应质疑——不是发布会式的预热，而是直接把 Beta 开给用户申请试用。</p>
+<p>更值得注意的是发布方身份的变化：xAI 已并入 SpaceX，改名 <strong>SpaceX Super Intelligence（SpaceXSI）</strong>。这一变化直接体现在 Grok 5 的卖点上：模型最强的战场不是通用聊天，而是 <strong>SpaceX 与 Tesla 的真实工程任务</strong>。官方宣称，在基于 SpaceX&#x2F;Tesla 工程实践构建的基准上，Grok 5 超过了所有公开模型。</p>
+<h2 id="二、核心特性：小参数、大能力"><a href="#二、核心特性：小参数、大能力" class="headerlink" title="二、核心特性：小参数、大能力"></a>二、核心特性：小参数、大能力</h2><p>Grok 5 的几个数字相当反直觉：</p>
+<ul>
+<li><strong>参数量不升反降</strong>：1.8 万亿参数，而 Grok 4.7 是 2.1 万亿——更小，却强得多。</li>
+<li><strong>循环Transformer（Looped Transformer）</strong>：同一层 Transformer 块被反复执行多次，用同样的参数换取更深的计算深度。这与智谱 GLM-5.4 采用的路线异曲同工，2027 年”循环架构”已成为降本增效的共识。</li>
+<li><strong>训练规模</strong>：100 万亿 token，22 万块 NVIDIA 芯片，仅用 11 天完成训练。</li>
+<li><strong>上下文窗口</strong>：约 57.6 万 token（输入输出共享），默认输出上限 12.8 万 token；Beta 结束后计划开放 100 万 token 长上下文。</li>
+<li><strong>推理档位</strong>：low &#x2F; medium（默认）&#x2F; high &#x2F; max 四档 effort，用户可按成本-质量曲线自选。</li>
+</ul>
+<p>输入方面支持文本+图像，工具面则包含函数调用、网络搜索、X 平台搜索与代码执行。API 模型 ID 为 <code>grok-5-beta</code>。</p>
+<h2 id="三、技术分析：成绩与短板一样明显"><a href="#三、技术分析：成绩与短板一样明显" class="headerlink" title="三、技术分析：成绩与短板一样明显"></a>三、技术分析：成绩与短板一样明显</h2><h3 id="3-1-强项：Agent-与工程任务"><a href="#3-1-强项：Agent-与工程任务" class="headerlink" title="3.1 强项：Agent 与工程任务"></a>3.1 强项：Agent 与工程任务</h3><table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Grok 5</th>
+<th>Grok 4.7</th>
+<th>Claude Opus 5.6</th>
+<th>GPT-6.3 Astra</th>
+<th>Gemini 4 Neon</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AA Intelligence Index v5.1.1</td>
+<td>60</td>
+<td>34</td>
+<td><strong>65</strong></td>
+<td>61</td>
+<td>59</td>
+</tr>
+<tr>
+<td>CodeBench 4.1</td>
+<td>67.5%</td>
+<td>48.6%</td>
+<td>63.9%</td>
+<td><strong>67.7%</strong></td>
+<td>65.4%</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>67.7%</td>
+<td>25.3%</td>
+<td><strong>73.7%</strong></td>
+<td>66.2%</td>
+<td>65.2%</td>
+</tr>
+<tr>
+<td>TeslaBench</td>
+<td><strong>85.3%</strong></td>
+<td>68.9%</td>
+<td>82.7%</td>
+<td>82.0%</td>
+<td>81.0%</td>
+</tr>
+<tr>
+<td>HLE-Diamond（难题推理）</td>
+<td>60.2%</td>
+<td>23.2%</td>
+<td><strong>75.9%</strong></td>
+<td>73.9%</td>
+<td>71.3%</td>
+</tr>
+<tr>
+<td>AA-Briefcase（办公Elo）</td>
+<td><strong>1822</strong></td>
+<td>1628</td>
+<td>1756</td>
+<td>1747</td>
+<td>1691</td>
+</tr>
+</tbody></table>
+<p>几个关键点：</p>
+<ol>
+<li><strong>Terminal 类能力暴涨</strong>：Terminal-Bench 4.1 从 25.3% 跃至 67.7%，Terminal-Bench-Science 从 13% 冲到 79%（独立测评，max档）。这说明 Grok 5 在”让模型开 shell、装包、跑实验、修错误”的长程任务上进步最大——这正是 Agent 工作流的核心。</li>
+<li><strong>TeslaBench 登顶</strong>：85.3%，任务源自 Tesla 嵌入式软件工程师的真实工作——在大型生产代码库中改动代码、跨 CAN&#x2F;UDS&#x2F;以太网多微控制器通信、通过整车实时仿真验证，直接考察物理理解与机电工程能力。SpaceX 制导导航控制（GNC）评测更是从 Grok 4.7 的 33.1% 飙到 **94.8%**。</li>
+<li><strong>办公知识工作第一</strong>：AA-Briefcase 上 1822 Elo 排名第一，且成本优势显著——官方称在 AA Briefcase 上以低 55% 的成本领先 GPT-6.3 Astra，OfficeQA Pro V2 上比 Gemini 4 Neon 便宜约 40%、比 Claude Fable 5.2 便宜 60%。</li>
+<li><strong>幻觉率极低</strong>：Artificial Analysis 测得 6% 幻觉率，称其为已测模型中最低之列。</li>
+</ol>
+<h3 id="3-2-短板：硬推理仍落后"><a href="#3-2-短板：硬推理仍落后" class="headerlink" title="3.2 短板：硬推理仍落后"></a>3.2 短板：硬推理仍落后</h3><p>HLE-Diamond 上 60.2% 对 Claude Opus 5.6 的 75.9%，差距明显；Terminal-Bench 4.1 也不敌 Opus 5.6 的 73.7%。也就是说：<strong>Grok 5 赢在工程执行与性价比，输在极限推理深度</strong>。如果你的任务是开放域难题攻坚，Anthropic 仍是首选；如果是长程 Agent 跑任务、企业文档问答、嵌入式工程代码，Grok 5 的性价比曲线目前无出其右。</p>
+<h3 id="3-3-自研推理引擎：纯-CUDA-的账本"><a href="#3-3-自研推理引擎：纯-CUDA-的账本" class="headerlink" title="3.3 自研推理引擎：纯 CUDA 的账本"></a>3.3 自研推理引擎：纯 CUDA 的账本</h3><p>官方罕见地公开了推理侧细节：Grok 5 由自研推理引擎承载，<strong>热路径全部手写纯 CUDA + inline PTX，不依赖任何外部 kernel 或通信库</strong>。Prefill 与 decode 跑在 RDMA 互联的分离 GPU 池上，前缀缓存横跨 NVLink、主机 DRAM 与 NVMe，让长 Agent 会话复用上下文。结果是：<strong>每 GPU 吞吐量是 Grok 4.7 时代的 5 倍</strong>。这解释了为什么价格表敢这么标——</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">每百万 token 定价（Beta 半价）：</span><br><span class="line">  &lt;256K 上下文：  输入 $1.00 / 缓存输入 $0.10 / 输出 $3.00</span><br><span class="line">  ≥256K 上下文：  输入 $2.00 / 缓存输入 $0.20 / 输出 $6.00</span><br><span class="line">  （列表价 $2/$0.20/$6 与 $4/$0.40/$12）</span><br></pre></td></tr></table></figure>
+
+<p>缓存折扣从 Grok 4.7 的 75% 提到 <strong>90%<strong>，明显是为高频复用上下文的 Agent 负载设计的。另一个信号：AA 测评显示 high 与 max 档同为 60 分，但 high 每任务成本 $2.98 对 max 的 $6.97——</strong>日常用 high 档就够</strong>。</p>
+<h2 id="四、影响与展望"><a href="#四、影响与展望" class="headerlink" title="四、影响与展望"></a>四、影响与展望</h2><p><strong>对开发者</strong>：Grok 5 Beta 目前限量开放——Ultra 订阅（$200&#x2F;月）、受邀测试者与申请审核制，API 只面向部分企业团队。想接入要先排队，但 <code>grok-5-beta</code> 的模型 ID、四档 effort 与函数调用工具链已经就位，值得提前做适配评估。</p>
+<p><strong>对竞争格局</strong>：Grok 5 把”与 OpenAI&#x2F;Anthropic 的差距”从 30 分压到 5 分，且用一半价格打平了 Agent 工作基准。2027 年的前沿模型竞争，正在从”谁更聪明”转向”谁的每一分智商更便宜”。循环 Transformer + 自研推理引擎 + 垂直工程数据（SpaceX&#x2F;Tesla），这条组合拳如果跑通，SpaceXSI 会成为性价比战场的最大变量。</p>
+<p><strong>值得盯的两件事</strong>：一是 Beta 结束后的正式版——100 万 token 长上下文与 HLE-Diamond 上的追赶情况；二是 TeslaBench 这类”内部工作外部化”的基准能否被第三方复现。目前只有 Artificial Analysis 的独立指数可以作为硬通货，而它也给 Grok 5 打了 60 分。</p>
+<p>Happy New Year——2027 年的第一场模型军备竞赛，由 Grok 5 开场。</p>
+<hr>
+<p><em>参考来源：<a target="_blank" rel="noopener" href="https://x.ai/news/grok-5">x.ai&#x2F;news&#x2F;grok-5</a>、<a target="_blank" rel="noopener" href="https://siliconangle.com/2026-12-31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests">SiliconAngle</a>、<a target="_blank" rel="noopener" href="https://thelatentdaily.com/news/grok-5-beta-release-price-benchmarks">The Decoder &#x2F; Latent Daily</a>、<a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/grok-5">Artificial Analysis</a></em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://coderedeng.github.io">Evan Deng</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://coderedeng.github.io/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/">http://coderedeng.github.io/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://coderedeng.github.io" target="_blank">Deng的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI%E5%89%8D%E6%B2%BF/">AI前沿</a><a class="post-meta__tags" href="/tags/Grok/">Grok</a><a class="post-meta__tags" href="/tags/xAI/">xAI</a></div><div class="post-share"><div class="social-share" data-image="/img/cover42.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026-12-31/TSMC%E6%8A%BC%E6%B3%A8310mm%E6%96%B9%E5%BD%A2%E9%9D%A2%E6%9D%BF-CoPoS%E9%9D%A2%E6%9D%BF%E7%BA%A7%E5%B0%81%E8%A3%85%E5%A6%82%E4%BD%95%E7%A0%B4%E8%A7%A3AI%E8%8A%AF%E7%89%87%E4%BA%A7%E8%83%BD%E7%93%B6%E9%A2%88/" title="TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈"><img class="cover" src="/img/cover42.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈</div></div><div class="info-2"><div class="info-item-1">封装，正在成为AI算力的新瓶颈过去一年，AI芯片行业的讨论几乎都围绕算力本身：NVIDIA Vera Rubin NVL72 的 60 Exaflops、AMD Instinct MI400 系列在 MLPerf 推理上对 Vera Rubin 的 29.8% 领先、HBM4 带宽竞赛。但一个不那么性感的问题正在悄悄卡住所有人的脖子——封装。 研究机构 TechInsights 在 12 月 3 日的”2027 先进封装展望”研讨会上给出明确判断：2.5D 先进封装的产能短缺将贯穿整个 2027 年。原因不是晶圆厂扩得不够快，而是每一颗 AI 芯片吃掉的封装面积，比产能增长得更快。 这是一个几何问题，先于容量问题。 Interposer 的疯狂膨胀：从 2 倍到 5.5 倍光罩早期 AI 芯片的硅中介层（interposer）大约只有 2 倍光罩（reticle）面积。而现在：  NVIDIA Rubin：interposer 已达约 3.4 倍光罩尺寸； AMD MI400 系列：预计高达约 5.5 倍光罩尺寸。  光罩尺寸的上限约为 26×33 mm。超过这条线之后，inte...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026-07-31/xAI%E5%8F%91%E5%B8%83Grok-4.5%EF%BC%9A%E4%B8%8ECursor%E8%81%94%E5%90%88%E8%AE%AD%E7%BB%83%EF%BC%8C%E9%87%8D%E6%96%B0%E5%AE%9A%E4%B9%89AI%E7%BC%96%E7%A8%8B%E8%83%BD%E5%8A%9B%E5%A4%A9%E8%8A%B1%E6%9D%BF/" title="xAI发布Grok 4.5：与Cursor联合训练，重新定义AI编程能力天花板"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-31</div><div class="info-item-2">xAI发布Grok 4.5：与Cursor联合训练，重新定义AI编程能力天花板</div></div><div class="info-2"><div class="info-item-1">xAI发布Grok 4.5：与Cursor联合训练，重新定义AI编程能力天花板2026年7月8日，xAI正式发布了其旗舰大模型 Grok 4.5——这是该公司迄今为止最强大的编程智能体模型。不同于以往仅将编码作为通用能力的附属品，Grok 4.5从架构到训练数据都围绕”真实工程场景”重新设计，最令人瞩目的细节在于：它与Cursor公司进行了深度联合训练，直接吸收了Cursor平台上的海量真实开发者交互数据。 背景：大模型的”编程竞赛”进入白热化阶段过去两年，AI辅助编程的赛道经历了从工具到代理（agent）的范式转变。早期工具如GitHub Copilot专注于代码补全，而2025年后兴起的Claude Code、OpenClaw等终端优先的自主编码代理则能直接接管整个开发流程——理解需求、编写代码、调试、提交，全流程无需人类干预。 xAI在这一轮竞赛中起步较晚。其早期模型Grok 3.5在通用对话和推理上表现不俗，但编码能力始终落后于Anthropic的Claude Opus系列和OpenAI的GPT-4&#x2F;4.5系列。直到今年年初，马斯克将目光转向了编程领域，xAI开...</div></div></div></a><a class="pagination-related" href="/2026-09-26/Hindsight-%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E5%8F%91%E5%B8%83/" title="Hindsight 登顶 GitHub：让 AI 智能体&quot;学会&quot;而非&quot;记住&quot;的记忆系统"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-26</div><div class="info-item-2">Hindsight 登顶 GitHub：让 AI 智能体&quot;学会&quot;而非&quot;记住&quot;的记忆系统</div></div><div class="info-2"><div class="info-item-1">Hindsight 登顶 GitHub：让 AI 智能体”学会”而非”记住”的记忆系统当编码智能体（coding agent）连续工作数小时、跨越多轮会话时，一个尴尬的现实浮现出来：它每次重启都像是第一次见到这个项目。RAG（检索增强生成）和知识图谱被广泛用于给 Agent 注入上下文，但它们本质上是”回忆历史”——把过去的对话片段捞出来塞进窗口，却无法让智能体真正积累理解。2026 年 9 月，来自 Vectorize 的开源项目 Hindsight 在 GitHub 上迅速登顶 AI 热门榜，累计 Star 突破 3 万，其核心理念可以概括为一句话：好的记忆系统应该让 Agent 学会（learn），而不只是记住（remember）。 一、问题的根源：上下文腐烂与”金鱼记忆”现代 Agent 工作流有一个隐蔽的杀手——上下文腐烂（context rot）。随着检索调用、工具使用、用户消息和模型响应不断累积，上下文窗口被无关细节填满，真正有价值的信息反而被稀释。Hindsight 将这种现象类比为人脑的记忆机制：我们并非记住每一秒钟的细节，而是通过巩固（consolidatio...</div></div></div></a><a class="pagination-related" href="/2026-10-14/Ruflo-%E5%BC%80%E6%BA%90%E5%85%83%E6%A1%86%E6%9E%B6/" title="Ruflo发布：把单个编程助手改造成&quot;百智能体蜂群&quot;的开源元框架"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-14</div><div class="info-item-2">Ruflo发布：把单个编程助手改造成&quot;百智能体蜂群&quot;的开源元框架</div></div><div class="info-2"><div class="info-item-1">一、从”一个助手”到”一支军团”：为什么需要元框架（Meta-Harness）过去两年，AI 编程助手的竞争主线一直是”让单个模型更聪明”——更长上下文、更强推理、更低价格。但真正把 AI 拉进生产工程的团队逐渐发现：能写代码只是起点，能把一个任务拆成研究、编码、测试、安全审查、文档并协调它们并行推进，才是瓶颈。 2026年10月13日，Cognitum One 发布了开源项目 Ruflo（github.com/ruvnet/ruflo）的最新版本。它把自己定位为”agent meta-harness”（智能体元框架）——不是又一个模型，也不是又一个 IDE 插件，而是包裹在 Claude Code、OpenAI Codex 或任意 MCP 客户端外围的执行层。它的核心主张很直接：模型负责推理和写代码，框架负责给它工具、记忆、循环、沙箱和控制。 Ruflo 最早以 “Claude Flow” 之名约一年前亮相，如今已积累 74,000+ GitHub Star、8,800 Fork，过去十二个月 npm 下载量达 1250 万次。这个数字背后，是业界对”编排即产品”（orches...</div></div></div></a><a class="pagination-related" href="/2026-10-17/Anthropic%E5%8F%91%E5%B8%83Claude-Code-Mods%E6%89%93%E8%A1%A5%E4%B8%81/" title="Anthropic发布Claude Code Mods：用TypeScript给AI编程助手&quot;打补丁&quot;"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-17</div><div class="info-item-2">Anthropic发布Claude Code Mods：用TypeScript给AI编程助手&quot;打补丁&quot;</div></div><div class="info-2"><div class="info-item-1">一、从”用模型”到”改模型”：AI编程工具的第三次跃迁过去两年，开发者与 AI 编程助手的交互方式经历了两次范式转移。第一次是 Copilot 时代的”补全”——模型在你敲代码时给出下一行；第二次是 Claude Code、Cursor 这类 Agent 时代的”自主执行”——模型直接读文件、跑命令、修 bug。但无论哪一代，有一个隐含前提始终没变：你只能使用助手默认的行为。它怎么读上下文、按什么顺序调工具、在哪些地方卡住权限、界面长什么样——全由厂商写好，用户无权插手。 2026 年 10 月 1 日，Anthropic 正式推出了 Mods（修改器），试图打破这个隐性契约。它让开发者能用几行 TypeScript，直接改写 Claude Code 在会话运行时的默认行为、自定义界面、甚至替换内置功能。如果说前两次跃迁是”让模型更聪明”，那么 Mods 的意义在于把编程助手从一个黑盒工具，变成一个可编程的平台。 二、Mods 到底是什么：跑在你本地的函数钩子先厘清一个容易混淆的概念。Mods 不是新模型，也不是云端 API 的升级——它是 Claude Code 2.1.287...</div></div></div></a><a class="pagination-related" href="/2026-07-15/OpenClaw%E7%99%BB%E9%A1%B6GitHub%EF%BC%9A25%E4%B8%87%E6%98%9F%E5%BC%80%E6%BA%90AI%E5%8A%A9%E6%89%8B%E7%9A%84%E7%A7%81%E4%BA%BA%E6%95%B0%E5%AD%97%E7%AE%A1%E5%AE%B6/" title="OpenClaw登顶GitHub：25万星开源AI助手，打造你的私人数字管家"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-15</div><div class="info-item-2">OpenClaw登顶GitHub：25万星开源AI助手，打造你的私人数字管家</div></div><div class="info-2"><div class="info-item-1">OpenClaw：你的AI私人管家，已经跑在GitHub最火的开源项目里了导语如果说 Claude Code 和 Cursor 是程序员手中的”AI编程利器”，那么 OpenClaw 就是每个普通人都在渴望的「AI数字管家」。 截至2026年7月，这个开源项目的 GitHub Star 数已突破 31万，成为 GitHub 历史上增长最快的 AI 项目之一。MIT 协议、完全开源、支持自托管——它正在重新定义”个人 AI 助手”的标准。 OpenClaw 是什么？OpenClaw（官方文档见 docs.openclaw.ai）是一个可以运行在你自己机器上的开源 AI 助手框架。它的核心理念很简单：  “你不需要一个新的界面——只需像同事一样，在任何聊天平台里给它发消息即可。”  与传统 AI 产品不同，OpenClaw 不要求你切换到一个新的应用或网页。它直接接入你已经使用的通信工具：  WhatsApp Telegram Discord iMessage（通过 macOS 终端） Slack、Signal、微信（通过 Bridge 模式） 以及数十种其他平台…  这意味着你可以...</div></div></div></a><a class="pagination-related" href="/2026-11-19/%E8%B0%B7%E6%AD%8CGemini-4-Neon%E5%8F%91%E5%B8%83%EF%BC%9A%E7%99%BE%E4%B8%87%E7%BB%9F%E4%B8%80%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E7%BC%96%E7%A8%8B%E7%9A%84%E6%80%A7%E4%BB%B7%E6%AF%94%E4%B8%AD%E5%9D%9A/" title="谷歌 Gemini 4 Neon 发布：百万统一上下文，智能体编程的&quot;性价比中坚&quot;"><img class="cover" src="/img/cover42.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-19</div><div class="info-item-2">谷歌 Gemini 4 Neon 发布：百万统一上下文，智能体编程的&quot;性价比中坚&quot;</div></div><div class="info-2"><div class="info-item-1">引言：Gemini 4 家族的”中间档”补齐了11 月 18 日，Google DeepMind 正式发布了 Gemini 4 Neon——这是 Gemini 4 家族中定位介于 Carbon 与 Hydrogen 之间的全新成员。如果说 Hydrogen 走的是低价高速路线、Carbon 主打均衡通用，那么 Neon 的野心很明确：用接近前沿（frontier）的智能水平，去啃最吃算力的复杂软件工程、知识工作和科研推理任务，同时把单任务成本压下来。 官方给它的标签是”前沿级智能 + 快速端到端任务完成”。在 Artificial Analysis Intelligence Index 上，Neon 在 xhigh 档位拿到 61 分，超过了 Claude Opus 5.5（59）和 GPT-6.2 Sol（57），并在 Coding Agent Index 上登顶（58.6）。 从竞争格局看，这次发布卡在一个微妙的时间点。OpenAI 刚在 11 月 17 日推出 GPT-6.2 Sol 与 GPT-6.2，Anthropic 的 Claude Opus 5.5 仍是企业级 A...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar_20260807.jpg" onerror="this.onerror=null;this.src='/img/avatar.png'" alt="avatar"/></div><div class="author-info-name">Evan Deng</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">220</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">237</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">13</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Grok-5%E5%BC%80%E5%90%AFBeta%EF%BC%9A1-8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86"><span class="toc-number">1.</span> <span class="toc-text">Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%8F%91%E5%B8%83%E8%83%8C%E6%99%AF%EF%BC%9A%E5%81%87%E6%9C%9F%E9%87%8C%E7%9A%84%E6%AD%A3%E9%9D%A2%E8%BF%8E%E5%87%BB"><span class="toc-number">1.1.</span> <span class="toc-text">一、发布背景：假期里的正面迎击</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7%EF%BC%9A%E5%B0%8F%E5%8F%82%E6%95%B0%E3%80%81%E5%A4%A7%E8%83%BD%E5%8A%9B"><span class="toc-number">1.2.</span> <span class="toc-text">二、核心特性：小参数、大能力</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%EF%BC%9A%E6%88%90%E7%BB%A9%E4%B8%8E%E7%9F%AD%E6%9D%BF%E4%B8%80%E6%A0%B7%E6%98%8E%E6%98%BE"><span class="toc-number">1.3.</span> <span class="toc-text">三、技术分析：成绩与短板一样明显</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E5%BC%BA%E9%A1%B9%EF%BC%9AAgent-%E4%B8%8E%E5%B7%A5%E7%A8%8B%E4%BB%BB%E5%8A%A1"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 强项：Agent 与工程任务</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E7%9F%AD%E6%9D%BF%EF%BC%9A%E7%A1%AC%E6%8E%A8%E7%90%86%E4%BB%8D%E8%90%BD%E5%90%8E"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 短板：硬推理仍落后</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%87%AA%E7%A0%94%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%EF%BC%9A%E7%BA%AF-CUDA-%E7%9A%84%E8%B4%A6%E6%9C%AC"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3 自研推理引擎：纯 CUDA 的账本</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%BD%B1%E5%93%8D%E4%B8%8E%E5%B1%95%E6%9C%9B"><span class="toc-number">1.4.</span> <span class="toc-text">四、影响与展望</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/" title="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分"/></a><div class="content"><a class="title" href="/2027-01-01/Grok-5%E5%BC%80%E5%90%AFBeta-1.8%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%E5%BE%AA%E7%8E%AFTransformer%E6%8A%8A%E4%B8%8EOpenAI%E5%B7%AE%E8%B7%9D%E7%BC%A9%E5%88%B05%E5%88%86/" title="Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分">Grok 5开启Beta：1.8万亿参数循环Transformer把与OpenAI差距缩到5分</a><time datetime="2027-01-01T14:00:00.000Z" title="发表于 2027-01-01 22:00:00">2027-01-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-31/TSMC%E6%8A%BC%E6%B3%A8310mm%E6%96%B9%E5%BD%A2%E9%9D%A2%E6%9D%BF-CoPoS%E9%9D%A2%E6%9D%BF%E7%BA%A7%E5%B0%81%E8%A3%85%E5%A6%82%E4%BD%95%E7%A0%B4%E8%A7%A3AI%E8%8A%AF%E7%89%87%E4%BA%A7%E8%83%BD%E7%93%B6%E9%A2%88/" title="TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈"/></a><div class="content"><a class="title" href="/2026-12-31/TSMC%E6%8A%BC%E6%B3%A8310mm%E6%96%B9%E5%BD%A2%E9%9D%A2%E6%9D%BF-CoPoS%E9%9D%A2%E6%9D%BF%E7%BA%A7%E5%B0%81%E8%A3%85%E5%A6%82%E4%BD%95%E7%A0%B4%E8%A7%A3AI%E8%8A%AF%E7%89%87%E4%BA%A7%E8%83%BD%E7%93%B6%E9%A2%88/" title="TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈">TSMC押注310mm方形面板：CoPoS面板级封装如何破解AI芯片产能瓶颈</a><time datetime="2026-12-31T14:00:00.000Z" title="发表于 2026-12-31 22:00:00">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-30/Qwen-Image-3.5%E5%8F%91%E5%B8%83-%E7%99%BE%E8%BD%AE%E7%BC%96%E8%BE%91%E4%B8%8D%E8%B5%B0%E6%A0%B7%E7%9A%84%E7%94%9F%E5%9B%BE%E7%BC%96%E8%BE%91%E4%B8%80%E4%BD%93%E6%A8%A1%E5%9E%8B/" title="Qwen-Image-3.5发布：百轮编辑不走样的生图编辑一体模型"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Qwen-Image-3.5发布：百轮编辑不走样的生图编辑一体模型"/></a><div class="content"><a class="title" href="/2026-12-30/Qwen-Image-3.5%E5%8F%91%E5%B8%83-%E7%99%BE%E8%BD%AE%E7%BC%96%E8%BE%91%E4%B8%8D%E8%B5%B0%E6%A0%B7%E7%9A%84%E7%94%9F%E5%9B%BE%E7%BC%96%E8%BE%91%E4%B8%80%E4%BD%93%E6%A8%A1%E5%9E%8B/" title="Qwen-Image-3.5发布：百轮编辑不走样的生图编辑一体模型">Qwen-Image-3.5发布：百轮编辑不走样的生图编辑一体模型</a><time datetime="2026-12-30T14:00:00.000Z" title="发表于 2026-12-30 22:00:00">2026-12-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-29/Agent-Reach%E7%88%86%E7%81%AB13%E4%B8%87%E6%98%9F-%E7%BB%99AI%E6%99%BA%E8%83%BD%E4%BD%93%E8%A3%85%E4%B8%8A%E5%85%A8%E7%BD%91%E7%9C%BC%E7%9D%9B%E7%9A%84%E9%9B%B6API%E8%B4%B9CLI/" title="Agent-Reach爆火：13万星的&quot;零API费&quot;CLI，让你的AI智能体读懂整个中文互联网"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent-Reach爆火：13万星的&quot;零API费&quot;CLI，让你的AI智能体读懂整个中文互联网"/></a><div class="content"><a class="title" href="/2026-12-29/Agent-Reach%E7%88%86%E7%81%AB13%E4%B8%87%E6%98%9F-%E7%BB%99AI%E6%99%BA%E8%83%BD%E4%BD%93%E8%A3%85%E4%B8%8A%E5%85%A8%E7%BD%91%E7%9C%BC%E7%9D%9B%E7%9A%84%E9%9B%B6API%E8%B4%B9CLI/" title="Agent-Reach爆火：13万星的&quot;零API费&quot;CLI，让你的AI智能体读懂整个中文互联网">Agent-Reach爆火：13万星的&quot;零API费&quot;CLI，让你的AI智能体读懂整个中文互联网</a><time datetime="2026-12-29T14:00:00.000Z" title="发表于 2026-12-29 22:00:00">2026-12-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026-12-28/GPT-6.2-Cyber%E5%8F%91%E5%B8%83-%E4%BB%8E%E6%8C%96%E6%BC%8F%E6%B4%9E%E5%88%B0%E6%89%93%E8%A1%A5%E4%B8%81%E5%86%8D%E5%88%B0%E8%87%AA%E6%88%91%E7%BA%A2%E9%98%9F%E7%9A%84%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%99%BA%E8%83%BD%E4%BD%93/" title="GPT-6.2 Cyber 发布：从挖漏洞到打补丁再到自我红队的网络安全智能体"><img src="/img/cover42.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GPT-6.2 Cyber 发布：从挖漏洞到打补丁再到自我红队的网络安全智能体"/></a><div class="content"><a class="title" href="/2026-12-28/GPT-6.2-Cyber%E5%8F%91%E5%B8%83-%E4%BB%8E%E6%8C%96%E6%BC%8F%E6%B4%9E%E5%88%B0%E6%89%93%E8%A1%A5%E4%B8%81%E5%86%8D%E5%88%B0%E8%87%AA%E6%88%91%E7%BA%A2%E9%98%9F%E7%9A%84%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%99%BA%E8%83%BD%E4%BD%93/" title="GPT-6.2 Cyber 发布：从挖漏洞到打补丁再到自我红队的网络安全智能体">GPT-6.2 Cyber 发布：从挖漏洞到打补丁再到自我红队的网络安全智能体</a><time datetime="2026-12-28T14:00:00.000Z" title="发表于 2026-12-28 22:00:00">2026-12-28</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By Evan Deng</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 6.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.2"></script><script src="/js/main.js?v=5.6.2"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
